@@ -315,7 +315,15 @@ def start(name, version):
     sim("bootstatus", UDID, "-b", timeout=900)
     if not APP.is_dir():
         raise RuntimeError(f"Simulator build not found: {APP}")
-    sim("install", UDID, str(APP))
+    # A new simulator is busy after booting and once did not install within five minutes.
+    for attempt in range(2):
+        try:
+            sim("install", UDID, str(APP), timeout=900)
+            break
+        except subprocess.SubprocessError:
+            if attempt:
+                raise
+            print("::warning::The simulator did not install the app; trying again", flush=True)
     SERVER = subprocess.Popen([os.environ["APPIUM_BIN"], "--address", "127.0.0.1", "--port", "4723"],
                               stdout=(OUT / "appium.log").open("w"), stderr=subprocess.STDOUT)
     # Usually seconds, but a new simulator can keep the runner busy for minutes.
