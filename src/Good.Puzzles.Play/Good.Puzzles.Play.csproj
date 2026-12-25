@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Saves, the connection to Good Family, drawing and gestures: everything without a page or platform, so that it is tested with the real client and real pixels. -->
+  <PropertyGroup>
+    <TargetFramework>$(GoodPuzzlesLibTfm)</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Good.Frame" />
+    <PackageReference Include="SkiaSharp" />
+    <ProjectReference Include="..\Good.Puzzles.Core\Good.Puzzles.Core.csproj" />
+    <ProjectReference Include="..\Good.Puzzles.Content\Good.Puzzles.Content.csproj" />
+  </ItemGroup>
+</Project>

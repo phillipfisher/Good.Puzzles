@@ -424,3 +424,14 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Reviewed build-time Good.Puzzles.Content checkout
+.content-source/
+
+# The verified Good.Frame and Good.Family builds are part of this repository
+!/packages/**
+# and so are the reviewed starter puzzles
+!/src/Good.Puzzles.App/Resources/Raw/puzzles/**
+
+TestResults/
+artifacts/

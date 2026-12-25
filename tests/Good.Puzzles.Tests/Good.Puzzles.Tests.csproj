@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodPuzzlesLibTfm)</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CA1707;CA1515;CA1861;CA2007;xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\Good.Puzzles.Core\Good.Puzzles.Core.csproj" />
+    <ProjectReference Include="..\..\src\Good.Puzzles.Content\Good.Puzzles.Content.csproj" />
+    <ProjectReference Include="..\..\src\Good.Puzzles.Play\Good.Puzzles.Play.csproj" />
+  </ItemGroup>
+</Project>

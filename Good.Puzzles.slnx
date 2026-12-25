@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Puzzles.Core/Good.Puzzles.Core.csproj" />
+    <Project Path="src/Good.Puzzles.Content/Good.Puzzles.Content.csproj" />
+    <Project Path="src/Good.Puzzles.Play/Good.Puzzles.Play.csproj" />
+    <!-- Needs the MAUI workloads, so it is built on its own. See docs/BUILD.md. -->
+    <Project Path="src/Good.Puzzles.App/Good.Puzzles.App.csproj">
+      <Build Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Puzzles.Tests/Good.Puzzles.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.goodpuzzle binary
+*.nupkg binary
+*.png binary
+*.jpg binary
+*.wav binary
+# Content is compared by its exact bytes.
+src/Good.Puzzles.App/Resources/Raw/puzzles/** -text
+eng/content.lock.json text eol=lf

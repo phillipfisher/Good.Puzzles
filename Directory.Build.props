@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <Authors>Phillip Fisher</Authors>
+    <Product>Good Puzzles</Product>
+    <Copyright>Copyright © 2026 Phillip Fisher</Copyright>
+    <GoodPuzzlesLibTfm>net11.0</GoodPuzzlesLibTfm>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

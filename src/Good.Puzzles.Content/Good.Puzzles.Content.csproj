@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodPuzzlesLibTfm)</TargetFramework>
+    <!-- Readers are named after the JSON types. -->
+    <NoWarn>$(NoWarn);CA1720</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only to decode pictures completely before they are accepted. -->
+    <PackageReference Include="SkiaSharp" />
+    <ProjectReference Include="..\Good.Puzzles.Core\Good.Puzzles.Core.csproj" />
+    <EmbeddedResource Include="..\..\eng\content.lock.json" LogicalName="content.lock.json" />
+  </ItemGroup>
+</Project>
