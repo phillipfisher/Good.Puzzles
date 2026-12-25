@@ -81,6 +81,9 @@ public sealed class IconButton : Grid
         set => SetValue(IsOnProperty, value);
     }
 
+    /// <summary>More for screen readers. On the button itself, because iOS hides everything inside a described container.</summary>
+    public void SetHint(string hint) => SemanticProperties.SetHint(_button, hint);
+
     /// <summary>The icon also names the button for tests, and is chosen only once.</summary>
     private void SetIcon(Icon icon)
     {

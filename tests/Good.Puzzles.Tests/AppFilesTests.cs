@@ -108,6 +108,19 @@ public sealed class AppFilesTests
         Assert.Single(pages, s => s.Contains("await MayDestroyAsync(Text.Format(S.GuardStartOver", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public void Buttons_with_icons_are_described_only_inside()
+    {
+        // iOS hides the real button when the container around it has a description or hint.
+        var buttons = Sources().SelectMany(s => Regex.Matches(s, "<c:IconButton[^>]*>").Select(m => m.Value)).ToList();
+        Assert.NotEmpty(buttons);
+        Assert.All(buttons, b => Assert.DoesNotContain("SemanticProperties", b, StringComparison.Ordinal));
+        foreach (var name in buttons.Select(b => Regex.Match(b, "x:Name=\"(\\w+)\"").Groups[1].Value).Where(n => n.Length > 0))
+        {
+            Assert.All(Sources(), s => Assert.DoesNotMatch($@"SemanticProperties\.Set\w+\({name}\b", s));
+        }
+    }
+
     private static IEnumerable<string> Sources() =>
         from file in Directory.EnumerateFiles(App, "*", SearchOption.AllDirectories)
         let parts = Path.GetRelativePath(App, file).Split(Path.DirectorySeparatorChar)

@@ -14,7 +14,7 @@ Version 1.0.0 is implemented: sliding pictures, sliding numbers and jigsaws, eac
 
 | Area | Checked |
 | --- | --- |
-| Automated tests | 178 xUnit tests and 18 release script tests on Windows, and in CI on Windows and Linux. They cover every size of both modes, solvability, group geometry, snapping, Shake It Up, completion exactly once, drawing compared with the original picture, gestures, saves with damaged, newer and interrupted files and a full disk, package and download checks, and the real Good.Family client with a real database. |
+| Automated tests | 179 xUnit tests and 18 release script tests on Windows, and in CI on Windows and Linux. They cover every size of both modes, solvability, group geometry, snapping, Shake It Up, completion exactly once, drawing compared with the original picture, gestures, saves with damaged, newer and interrupted files and a full disk, package and download checks, and the real Good.Family client with a real database. |
 | Delete protection | The Windows app with a protected test player and the real prompt: cancel and a wrong PIN change nothing, the right PIN leads to the game's own question, every action asks again, reset clears the progress. |
 | Android | Emulator, API with predictive back, debug and trimmed release build: whole jigsaw solved by dragging, pieces joined with the buttons only, numbers solved, Box Top and back to the identical state, force stop and continue, rewards, dark, landscape, 200 % text, phone and 13-inch tablet size. |
 | Windows | Debug build driven through accessibility: both modes, Box Top, Shake It Up, Edges Only, joining without dragging, solving, reward, storage and a real check for new pictures. |

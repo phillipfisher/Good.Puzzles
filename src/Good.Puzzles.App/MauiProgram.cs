@@ -27,6 +27,10 @@ public static class MauiProgram
 #if WINDOWS
         builder.ConfigureLifecycleEvents(events => events.AddWindows(windows => windows.OnWindowCreated(WindowsWindowing.Configure)));
 #endif
+#if IOS
+        // Texts of two lines would start at the left edge of the longer one.
+        Microsoft.Maui.Handlers.ButtonHandler.Mapper.AppendToMapping("CenteredLines", (handler, _) => handler.PlatformView.TitleLabel.TextAlignment = UIKit.UITextAlignment.Center);
+#endif
         return builder.Build();
     }
 }

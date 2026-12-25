@@ -207,7 +207,7 @@ public partial class PlayPage : AppPage
 
                 var package = await Host.Library.OpenAsync(content);
                 _image = await Task.Run(() => PuzzleImage.Decode(package.Image));
-                SemanticProperties.SetHint(BoxTopButton, package.Info.AltText);
+                BoxTopButton.SetHint(package.Info.AltText);
             }
         }
         catch (Exception ex) when (ex is LibraryException or InvalidDataFormatException)
