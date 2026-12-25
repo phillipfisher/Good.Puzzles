@@ -2,7 +2,7 @@
 
 `listing.json` holds the texts; [DRAFT.md](DRAFT.md) is the earlier draft. The actions do not manage anything below. The owner checks it in App Store Connect.
 
-- [ ] Apple app ID recorded in `listing.json` (`appId`). Until then the metadata action only previews.
+- [x] Apple app ID recorded in `listing.json` (`appId`), as found by the TestFlight run.
 - [ ] Texts in `listing.json` approved.
 - [ ] Screenshots reviewed and recorded, iPhone and iPad.
 - [ ] Icon and the four avatar frames approved.
