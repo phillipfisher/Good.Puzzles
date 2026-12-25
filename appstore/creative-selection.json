@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "locale": "en-US",
+  "sources": {
+    "iphoneRun": 51759900714,
+    "sourceSha": "d6f7d64eaa15f46f53cc4d48212945cbbe2f4169",
+    "raw": {
+      "jigsaw-in-progress": "f14ed32da0a8aaf42cd519b6c5a5230ae596d8ac7c23a67712b4ae51d2065d8d",
+      "sliding-picture": "2f1dcb56b1148f2da7d6f73846ae30f76d3feee6343fd7250d056992212d5758"
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/promo/GoodPuzzles-promo-5244x2950.png",
+      "device": "promo",
+      "dimensions": [
+        5244,
+        2950
+      ],
+      "sha256": "9f70c77b5fb88a55eec48dd40507be2a2da6b246f149f2e1c1e3b3a406554e06"
+    },
+    {
+      "path": "assets/search/GoodPuzzles-search-1920x1280.png",
+      "device": "search",
+      "dimensions": [
+        1920,
+        1280
+      ],
+      "sha256": "8e1f9386d673210912507ac9375ec34ccd07bdaf22dc494db00e83571f9687a1"
+    }
+  ]
+}

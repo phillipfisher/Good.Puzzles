@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "sourceSha": "d6f7d64eaa15f46f53cc4d48212945cbbe2f4169",
+  "run": "51759900714 (iPhone); 51754776302 (iPad)",
+  "reviewedBy": "ChatGPT (owner-authorized release preparation, visual review)",
+  "files": {
+    "iphone/01-jigsaw-in-progress.png": "deaabc01ad1d869d8281ac8baf8d42c4c7ee68803012d1b62459cee8a6a7b38b",
+    "iphone/02-sliding-picture.png": "de620df7b78cdc8249466565e832b85361d07504ce23d40522ef64533ff54668",
+    "iphone/03-image-gallery.png": "a9d04e46fba095b762d4b6e098cc19fd6953155e931e9f208efeef1f8d9d248b",
+    "iphone/04-box-top.png": "a56dce5b30ab71f4fd1a7477d42f549f4c278c2539fdd09db457357194e04d62",
+    "iphone/05-sliding-number.png": "bdd445304a733987aca542e20e2f3836b84d3a6a815e63d9875919527ed1c31d",
+    "iphone/06-setup.png": "9c89cff9b21dfc526f9e53aaa8fc9b1bd7e795642970afed4ef63d8fb336e53a",
+    "iphone/07-complete.png": "4fe7b99166735e05a5966cb2dc3867fba69490f897d543079e0b51c232ff4f9c",
+    "iphone/08-home.png": "a785a5262cdebce0a10d79853ed14c3c5ad2feeb063bb3de57531c91d19eff8f",
+    "ipad/01-jigsaw-in-progress.png": "d9d382137cf3ec8fcf49b2c706a0ed0e1a000ca3cd48308a306157a9eb0e8ed0",
+    "ipad/02-sliding-picture.png": "62af85ada783fa43a8365c3558c6e050b5eec64e8762077b9855f819a4b19cbb",
+    "ipad/03-image-gallery.png": "bff865a6610fd94df5b3ce55d1aa975ce422e44c4aebdeb38adcbc33cb113e2d",
+    "ipad/05-sliding-number.png": "307ea74b473b82ef7df3effb5791e54b5bb716cfee4e3f3ec3eb01eed943f61e",
+    "ipad/06-setup.png": "c6561dd4e7c5d89bc59c2f0c1d37a551e2ededf9ec2e530fe63a03877d387ddf",
+    "ipad/07-complete.png": "5776659f2980892d6e8f721a5d53f1c4cbd17e7e38331fd6c3783a916a01f231",
+    "ipad/08-home.png": "0ba3e9334018c8a8e76032dec7a0ad8fb2fcad1aae1c2395fa3afbbc650bf5f2"
+  },
+  "deviceSources": {
+    "iphone": {
+      "run": 51759900714,
+      "sourceSha": "d6f7d64eaa15f46f53cc4d48212945cbbe2f4169",
+      "rawManifest": "capture.json",
+      "artifactId": 17839313765
+    },
+    "ipad": {
+      "run": 51754776302,
+      "sourceSha": "c68d1ccf6e68564ccfbf05d1a95645c0465a71c7",
+      "artifactId": 17838218452,
+      "note": "Seven actual raw captures visually reviewed; Box Top omitted due to accessibility failure; rendered using project-approved template; authentic earlier 1.0.0 captures."
+    }
+  }
+}

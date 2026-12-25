@@ -1,0 +1,74 @@
+name: Prepare Good Puzzles initial App Store listing
+on:
+  push:
+    branches: [main]
+    paths: ['appstore/preparation-request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: good-puzzles-app-store-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      APP_STORE_VERSION: '1.0.0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate reviewed assets and listing
+        run: |
+          python3 .github/scripts/good-games/listing.py validate
+          python3 .github/scripts/good-games/screenshots.py validate
+          python3 .github/scripts/good-games/creative.py validate --creative-only
+      - name: Synchronize listing
+        id: listing
+        continue-on-error: true
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          python3 .github/scripts/good-games/listing.py preview
+          python3 .github/scripts/good-games/listing.py apply
+      - name: Verify build, review information, categories and price
+        id: readiness
+        continue-on-error: true
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: python3 .github/scripts/good-games/prepare_initial.py
+      - name: Upload and verify screenshots
+        id: screenshots
+        continue-on-error: true
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          python3 .github/scripts/good-games/screenshots.py preview
+          python3 .github/scripts/good-games/screenshots.py apply
+      - name: Upload and verify header and search results
+        id: creatives
+        continue-on-error: true
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          python3 .github/scripts/good-games/creative.py preview --creative-only --replace-creatives
+          python3 .github/scripts/good-games/creative.py apply --creative-only --replace-creatives
+      - name: Report completion
+        run: |
+          echo 'Listing: ${{ steps.listing.outcome }}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Readiness: ${{ steps.readiness.outcome }}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Screenshots: ${{ steps.screenshots.outcome }}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Header and search: ${{ steps.creatives.outcome }}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Never submits for review or releases.' >> "$GITHUB_STEP_SUMMARY"
+          test '${{ steps.listing.outcome }}' = success
+          test '${{ steps.readiness.outcome }}' = success
+          test '${{ steps.screenshots.outcome }}' = success
+          test '${{ steps.creatives.outcome }}' = success
