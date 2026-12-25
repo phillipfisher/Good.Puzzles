@@ -1,0 +1,10 @@
+name: Screenshot Maker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    uses: phillipfisher/Good.Games/.github/workflows/ios-screenshots.yml@f7664da5c2914922639b193e8922aeb918cd4d13
+    with:
+      runner: xcode-27

@@ -104,6 +104,9 @@ public abstract class Table : IDisposable
 
     protected bool IsDragging => _gesture == Gesture.Drag;
 
+    /// <summary>True while the view itself moves or zooms.</summary>
+    protected bool IsViewMoving => _flight is not null || _gesture is Gesture.Pan or Gesture.Pinch;
+
     /// <summary>Starts with a saved view.</summary>
     public void Look(Camera camera)
     {

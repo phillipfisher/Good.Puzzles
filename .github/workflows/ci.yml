@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: cd packages && sha256sum -c SHA256SUMS
+      # Only the test project, because the solution also restores the app, which needs the MAUI workloads.
+      - run: dotnet test --project tests/Good.Puzzles.Tests
+      - run: python -m unittest discover -s .github/scripts/good-games/tests
+        env:
+          PYTHONUTF8: 1
+
+  android:
+    name: Android release build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-android
+      # Signed with a debug key and the development app ID. This is not a store build.
+      - run: dotnet publish src/Good.Puzzles.App -c Release -f net11.0-android
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui
+      - run: dotnet build src/Good.Puzzles.App -c Release -f net11.0-windows10.0.19041.0
+
+  ios:
+    name: iOS simulator build
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/content
+      - uses: ./.github/actions/setup
+        with:
+          workloads: maui-ios maui-android
+      # Release, because only that build once changed the bundled pictures.
+      - run: dotnet build src/Good.Puzzles.App -c Release -f net11.0-ios -p:RuntimeIdentifier=iossimulator-arm64
+      - run: python3 .github/scripts/good-games/release.py verify-app src/Good.Puzzles.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Puzzles.App.app

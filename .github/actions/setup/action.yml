@@ -1,0 +1,28 @@
+name: Set up .NET MAUI
+description: Installs the SDK from global.json and the MAUI workloads, and selects the matching Xcode on macOS.
+inputs:
+  workloads:
+    description: Workloads to install
+    required: true
+  global-json:
+    description: Path to global.json
+    default: global.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v4
+      with:
+        global-json-file: ${{ inputs.global-json }}
+    - shell: bash
+      env:
+        WORKLOADS: ${{ inputs.workloads }}
+      run: dotnet workload install $WORKLOADS
+    - name: Select the Xcode the iOS workload was built for
+      if: runner.os == 'macOS'
+      shell: bash
+      run: |
+        IOS=$(ls -d "$DOTNET_ROOT"/packs/Microsoft.iOS.Sdk.net11.0_* | sed 's/.*_//' | sort -V | tail -n 1)
+        XC="/Applications/Xcode_${IOS}.app"
+        if [ ! -d "$XC" ]; then echo "::error::iOS workload $IOS needs $XC"; ls -d /Applications/Xcode*.app; exit 1; fi
+        sudo xcode-select -s "$XC/Contents/Developer"
+        xcodebuild -version

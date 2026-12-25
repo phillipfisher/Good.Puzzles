@@ -13,6 +13,9 @@ public sealed class JigsawTable : Table
     private const double RevealSeconds = 0.6;
     private const float FingerReach = 11;
     private const int SmallSteps = 4;
+
+    /// <summary>What a moving view keeps ready beyond each side, as a part of its size.</summary>
+    private const float StillRoom = 0.2f;
     private readonly PuzzleImage _image;
     private readonly SKShader _shader;
     private readonly SKPaint _fill = new() { IsAntialias = true };
@@ -26,8 +29,9 @@ public sealed class JigsawTable : Table
     private (int Piece, double Start)? _flash;
     private double? _revealed;
     private int? _selectedPiece;
-    private SKSurface? _still;
+    private SKImage? _still;
     private object? _stillKey;
+    private Camera _stillCamera = Camera.Default;
 
     public JigsawTable(PuzzleImage image)
     {
@@ -235,14 +239,18 @@ public sealed class JigsawTable : Table
         if (_drag is { } drag && state.Find(drag.Id) is { } held)
         {
             // Everything except the dragged group stands still, so it is drawn once and then only copied.
-            DrawStill(canvas, state, held);
+            DrawStill(canvas, state, held.Id);
             DrawGroup(canvas, state, held with { Offset = drag.From + drag.By }, lifted: true);
+        }
+        else if (reveal == 0 && _shaken.Count == 0 && IsViewMoving)
+        {
+            DrawStill(canvas, state, null);
         }
         else if (reveal < 1)
         {
             DropStill();
             DrawBoard(canvas);
-            DrawGroups(canvas, state, null, shake);
+            DrawGroups(canvas, state, null, shake, 0, 0);
         }
 
         if (Selected is { } selected && _drag is null)
@@ -422,26 +430,66 @@ public sealed class JigsawTable : Table
         canvas.DrawRect(a.X, a.Y, b.X - a.X, b.Y - a.Y, _line);
     }
 
-    private void DrawStill(SKCanvas canvas, JigsawState state, JigsawGroup held)
+    /// <summary>
+    /// Everything except the held group, drawn once with some room around the view and then only copied. A moving view shows
+    /// the same picture elsewhere until it leaves that room or the zoom has changed enough to look soft.
+    /// </summary>
+    private void DrawStill(SKCanvas canvas, JigsawState state, int? held)
     {
         var pixels = canvas.TotalMatrix.ScaleX;
-        var size = new SKImageInfo((int)Math.Ceiling(Width * pixels), (int)Math.Ceiling(Height * pixels), SKColorType.Rgba8888, SKAlphaType.Premul);
-        var key = (state, held.Id, Camera, Colors, size);
-        if (_still is null || !key.Equals(_stillKey))
+        var room = held is null ? StillRoom : 0;
+        var (left, top) = (Width * room, Height * room);
+        var size = new SKImageInfo((int)Math.Ceiling((Width + (2 * left)) * pixels), (int)Math.Ceiling((Height + (2 * top)) * pixels), SKImageInfo.PlatformColorType, SKAlphaType.Opaque);
+        var key = (state, held, Colors, size);
+        if (_still is null || !key.Equals(_stillKey) || !Covers(_stillCamera, left, top))
         {
             DropStill();
-            _still = SKSurface.Create(size);
+            using var surface = SKSurface.Create(size);
+            surface.Canvas.Clear(Colors.Mat);
+            surface.Canvas.Scale(pixels);
+            surface.Canvas.Translate(left, top);
+            DrawBoard(surface.Canvas);
+            DrawGroups(surface.Canvas, state, held, 1, left, top);
+            // An image, because drawing a surface would copy all of it for every frame.
+            _still = surface.Snapshot();
             _stillKey = key;
-            _still.Canvas.Clear(Colors.Mat);
-            _still.Canvas.Scale(pixels);
-            DrawBoard(_still.Canvas);
-            DrawGroups(_still.Canvas, state, held.Id, 1);
+            _stillCamera = Camera;
         }
 
+        var zoom = (float)(Camera.Zoom / _stillCamera.Zoom);
+        var x = ((float)((_stillCamera.CenterX - Camera.CenterX) * Scale) + (Width / 2) - (((Width / 2) + left) * zoom)) * pixels;
+        var y = ((float)((_stillCamera.CenterY - Camera.CenterY) * Scale) + (Height / 2) - (((Height / 2) + top) * zoom)) * pixels;
+        var matrix = canvas.TotalMatrix;
         canvas.Save();
-        canvas.Scale(1 / pixels);
-        canvas.DrawSurface(_still, 0, 0);
+        // Not scaled back by 1 / pixels, because the rounding would make Skia calculate every pixel instead of copying.
+        canvas.SetMatrix(SKMatrix.CreateTranslation(MathF.Round(matrix.TransX), MathF.Round(matrix.TransY)));
+        if (zoom == 1)
+        {
+            // On whole pixels it stays sharp and is only a copy.
+            canvas.DrawImage(_still, MathF.Round(x), MathF.Round(y), new SKSamplingOptions(SKFilterMode.Nearest));
+        }
+        else
+        {
+            canvas.Translate(x, y);
+            canvas.Scale(zoom);
+            canvas.DrawImage(_still, 0, 0, new SKSamplingOptions(SKFilterMode.Linear));
+        }
+
         canvas.Restore();
+    }
+
+    private bool Covers(Camera drawn, float left, float top)
+    {
+        var zoom = Camera.Zoom / drawn.Zoom;
+        if (Camera != drawn && zoom is < 0.75 or > 1.5)
+        {
+            return false;
+        }
+
+        // How far the picture reaches beyond the view on every side, in pixels of the current zoom.
+        const double Rounding = 0.01;
+        return Math.Abs(drawn.CenterX - Camera.CenterX) * Scale <= (((Width / 2) + left) * zoom) - (Width / 2) + Rounding
+            && Math.Abs(drawn.CenterY - Camera.CenterY) * Scale <= (((Height / 2) + top) * zoom) - (Height / 2) + Rounding;
     }
 
     private void DropStill()
@@ -451,10 +499,10 @@ public sealed class JigsawTable : Table
         _stillKey = null;
     }
 
-    private void DrawGroups(SKCanvas canvas, JigsawState state, int? except, double shake)
+    private void DrawGroups(SKCanvas canvas, JigsawState state, int? except, double shake, float left, float top)
     {
         FullDraws++;
-        var (a, b) = (ToWorld(new SKPoint(0, 0)), ToWorld(new SKPoint(Width, Height)));
+        var (a, b) = (ToWorld(new SKPoint(-left, -top)), ToWorld(new SKPoint(Width + left, Height + top)));
         var view = new Box(a.X, a.Y, b.X, b.Y);
         foreach (var group in _order)
         {

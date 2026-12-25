@@ -1,0 +1,20 @@
+{
+  "appId": null,
+  "bundleId": "com.phillipfisher.goodpuzzles",
+  "platform": "IOS",
+  "version": "1.0.0",
+  "locale": "en-US",
+  "copyright": "2026 Phillip Fisher",
+  "versionMetadata": {
+    "promotionalText": "Two classic puzzles, one relaxing place to play. Slide tiles into place or snap jigsaw pieces together. No ads, no purchases, no pressure.",
+    "description": "Two classic puzzles, one relaxing place to play.\n\nJIGSAW PUZZLES\n• Real interlocking pieces, from 4 to 256.\n• Pieces that fit snap together and stay together, just like a real puzzle.\n• Shake It Up spreads out the loose pieces without disturbing your work.\n• Show only the edges, or peek at the Box Top anytime.\n• Turned pieces for an extra challenge, if you like.\n\nSLIDING PUZZLES\n• Slide colorful picture tiles, or put classic numbers in order.\n• From a quick 2 × 2 to a tricky 8 × 8.\n• Every puzzle can be solved.\n\nAT YOUR OWN PACE\n• No timers, lives or streaks.\n• Your puzzle is saved as you play. Pick up where you left off.\n• Play the included pictures offline, as often as you like.\n• Light and dark appearance, and ways to play without dragging.\n\nCOMPLETELY FREE\n• No ads, no in-app purchases, no subscriptions.\n• No account, no tracking.\n\nGood games. No ads. No strings attached.",
+    "keywords": "jigsaw,sliding,tiles,pictures,number,logic,relax,offline,family,brain,classic,kids,calm,pieces",
+    "supportUrl": "https://phillipfisher.github.io/Good.Games.Website/support/",
+    "marketingUrl": "https://phillipfisher.github.io/Good.Games.Website/games/good-puzzles/"
+  },
+  "appMetadata": {
+    "name": "Good Puzzles",
+    "subtitle": "Sliding & Jigsaw Puzzles",
+    "privacyPolicyUrl": "https://phillipfisher.github.io/Good.Games.Website/privacy/#good-puzzles"
+  }
+}

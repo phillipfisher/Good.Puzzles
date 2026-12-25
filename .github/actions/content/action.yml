@@ -1,0 +1,25 @@
+name: Get the pinned content
+description: Checks out the reviewed Good.Puzzles.Content commit, validates it and compares it with the bundled puzzles.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - id: pin
+      shell: bash
+      run: echo "sha=$(python -c 'import json;print(json.load(open("eng/content.lock.json"))["commit"])')" >> "$GITHUB_OUTPUT"
+    # Content files are compared by their exact bytes, so Git must not convert line endings.
+    - shell: bash
+      run: git config --global core.autocrlf false
+    - uses: actions/checkout@v4
+      with:
+        repository: phillipfisher/Good.Puzzles.Content
+        ref: ${{ steps.pin.outputs.sha }}
+        path: .content-source
+        persist-credentials: false
+    - shell: bash
+      run: |
+        python -m pip install -q -r .content-source/requirements.txt
+        (cd .content-source && python tools/content.py validate && python -m unittest discover -s tests)
+        python eng/check_content.py .content-source

@@ -1,0 +1,25 @@
+name: iOS TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_upload:
+        description: Build, sign and upload to TestFlight (not App Review)
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  release:
+    uses: phillipfisher/Good.Games/.github/workflows/ios-testflight.yml@f7664da5c2914922639b193e8922aeb918cd4d13
+    with:
+      runner: xcode-27
+      test_runner: ubuntu-latest
+      confirm_upload: ${{ inputs.confirm_upload }}
+    secrets:
+      APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}

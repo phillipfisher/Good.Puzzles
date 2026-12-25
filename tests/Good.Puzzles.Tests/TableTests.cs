@@ -218,6 +218,45 @@ public sealed class TableTests : IDisposable
         Assert.Equal(draws + 1, table.FullDraws);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Moving_the_view_shows_the_same_as_drawing_it_again(bool isPinching)
+    {
+        var state = Jigsaw.Create(Preset.Of(Difficulty.Master), 1, false, false);
+        using var table = Jigsaws(state, 400, 700);
+        using var fresh = Jigsaws(state, 400, 700);
+        table.ReduceMotion = fresh.ReduceMotion = true;
+        table.Look(new Camera(0.5, 0.5, 1.5));
+        Draw(table).Dispose();
+        var draws = table.FullDraws;
+        table.Press(1, new SKPoint(200, 350), pan: !isPinching);
+        if (isPinching)
+        {
+            table.Press(2, new SKPoint(260, 350));
+        }
+
+        const int Frames = 60;
+        for (var i = 1; i <= Frames; i++)
+        {
+            table.MoveTo(1, new SKPoint(200 - (2 * i), 350 + (3 * i)));
+            using var shown = Draw(table);
+            if (i % 15 == 0)
+            {
+                fresh.Look(table.Camera);
+                using var expected = Draw(fresh);
+                Assert.InRange(Difference(expected, shown), 0, 6);
+            }
+        }
+
+        Assert.InRange(table.FullDraws - draws, 1, 12);
+        draws = table.FullDraws;
+        table.Release(1, new SKPoint(80, 530));
+        table.Release(2, new SKPoint(260, 350));
+        Draw(table).Dispose();
+        Assert.Equal(draws + 1, table.FullDraws);
+    }
+
     [Fact]
     public void Hidden_pieces_can_not_be_touched_and_the_front_one_is_first()
     {
@@ -512,4 +551,8 @@ public sealed class TableTests : IDisposable
         table.ReduceMotion = false;
         return table;
     }
+
+    /// <summary>How far the colors are apart on average, from 0 to 255.</summary>
+    private static double Difference(SKBitmap a, SKBitmap b) =>
+        a.GetPixelSpan().ToArray().Zip(b.GetPixelSpan().ToArray(), (x, y) => Math.Abs(x - y)).Average();
 }

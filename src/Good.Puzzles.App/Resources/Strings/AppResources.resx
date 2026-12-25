@@ -53,7 +53,6 @@
   <data name="Size" xml:space="preserve"><value>{0} × {1}</value></data>
   <data name="Pieces" xml:space="preserve"><value>{0} pieces</value></data>
   <data name="ChooseDifficulty" xml:space="preserve"><value>How big?</value></data>
-  <data name="Options" xml:space="preserve"><value>Options</value></data>
   <data name="OptionRotation" xml:space="preserve"><value>Turned pieces</value></data>
   <data name="OptionRotationNote" xml:space="preserve"><value>Pieces start turned and can be rotated. This stays the same for the whole puzzle.</value></data>
   <data name="OptionAssist" xml:space="preserve"><value>Board helps</value></data>
