@@ -42,10 +42,14 @@ public partial class LibraryPage : AppPage
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
-        if (width > 0 && Game is { IsClosed: false })
+        // After the layout, because Android ignores a list that is filled while it is laid out.
+        Dispatcher.Dispatch(() =>
         {
-            Refresh();
-        }
+            if (Game is { IsClosed: false })
+            {
+                Refresh();
+            }
+        });
     }
 
     protected override void Refresh()
@@ -59,8 +63,9 @@ public partial class LibraryPage : AppPage
         var pictures = Host.Library.Pictures;
         var categories = pictures.Select(p => p.Entry.Info.Category).Distinct().ToList();
         _category = categories.Contains(_category!) ? _category : null;
-        var span = Math.Max(1, (int)((Width - 20) / (165 * Math.Clamp(TextScale.Current, 1, 1.8))));
-        var side = Math.Min(260, ((Width - 20) / span) - 12);
+        var least = Width >= 700 ? 240 : 165;
+        var span = Math.Max(1, (int)((Width - 20) / (least * Math.Clamp(TextScale.Current, 1, 1.8))));
+        var side = Math.Min(320, ((Width - 20) / span) - 12);
         var state = (profile.Records, Active(profile), pictures, _category, span, side);
         if (state.Equals(_shown))
         {
