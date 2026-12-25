@@ -465,6 +465,44 @@ public sealed class TableTests : IDisposable
         }
     }
 
+    [Fact]
+    public void The_view_cannot_be_moved_to_where_nothing_is()
+    {
+        var state = TestData.Pieces(Difficulty.Easy).Jigsaw!;
+        var table = Jigsaws(state, 400, 700);
+        table.Fit();
+        for (var i = 0; i < 20; i++)
+        {
+            table.Press(1, new SKPoint(200, 690), pan: true);
+            table.MoveTo(1, new SKPoint(200, 10));
+            table.Release(1, new SKPoint(200, 10));
+        }
+
+        var (view, things) = (table.ToWorld(new SKPoint(200, 350)), state.VisibleBounds());
+        Assert.InRange(view.Y, things.Top, things.Bottom);
+        Assert.Contains(state.Groups, g => table.ToScreen(state.BoundsOf(g).Center) is { X: > 0 and < 400, Y: > 0 and < 700 });
+    }
+
+    [Theory]
+    [InlineData(Difficulty.Easy)]
+    [InlineData(Difficulty.Master)]
+    public void Arrow_buttons_bring_a_piece_to_its_place_in_the_announced_number_of_steps(Difficulty difficulty)
+    {
+        var table = Jigsaws(TestData.Pieces(difficulty).Jigsaw!, 400, 700);
+        table.Dropped += d => table.Show(d.State);
+        table.SelectedPiece = 7;
+        var pressed = 0;
+        while (table.StepsToFit() is { } way && way != (0, 0))
+        {
+            Assert.True(pressed++ < 60);
+            table.Nudge(Math.Sign(way.X), way.X == 0 ? Math.Sign(way.Y) : 0);
+        }
+
+        var before = table.State!.Groups.Length;
+        table.Place();
+        Assert.True(table.State.Groups.Length < before || table.State.GroupOf(7).Placed);
+    }
+
     private JigsawTable Jigsaws(JigsawState state, int width, int height, bool still = true)
     {
         var table = new JigsawTable(_image) { ReduceMotion = still };

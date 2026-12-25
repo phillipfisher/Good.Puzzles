@@ -41,9 +41,10 @@ public sealed class ProfileTests : IDisposable
     {
         var profile = new Profile { Preferences = new PlayerPreferences { Mat = Mat.HighContrast, JigsawBoardAssist = Choice.Off, Sound = false } }
             .Start(TestData.Numbers(difficulty)).Start(TestData.Picture(difficulty)).Start(TestData.Pieces(difficulty, rotation: true));
+        profile = profile with { Attempts = [.. profile.Attempts.Select(a => a with { BoardCamera = new Camera(0.1, -1.0 / 3, 2.5) })] };
         foreach (var attempt in profile.Attempts)
         {
-            profile = profile.Advance(TestData.Step(attempt) with { BoardCamera = new Camera(0.1, -1.0 / 3, 2.5) }, TestData.Start.AddSeconds(1.2345678));
+            profile = profile.Advance(TestData.Step(attempt), TestData.Start.AddSeconds(1.2345678));
         }
 
         profile = profile.Advance(TestData.Solve(profile.Attempts[0]), TestData.Start.AddDays(1));
@@ -55,6 +56,16 @@ public sealed class ProfileTests : IDisposable
         Assert.Equal(profile.Attempts[1].BoardCamera, read.Attempts[1].BoardCamera);
         Assert.Equal(profile.Preferences, read.Preferences);
         Assert.Equal(profile.Records, read.Records);
+    }
+
+    [Fact]
+    public void A_move_never_undoes_where_the_player_looked()
+    {
+        var shown = TestData.Pieces();
+        var (board, preview) = (new Camera(0.2, 0.3, 2), new Camera(0.6, 0.6, 3));
+        var profile = new Profile { Attempts = [shown with { BoardCamera = board, PreviewCamera = preview }] };
+        var next = profile.Advance(TestData.Step(shown), TestData.Start.AddSeconds(1)).Attempts[0];
+        Assert.Equal((board, preview, 1), (next.BoardCamera, next.PreviewCamera, next.Revision));
     }
 
     [Theory]

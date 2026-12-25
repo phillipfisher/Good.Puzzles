@@ -74,13 +74,13 @@ public sealed class ModeArt : SceneCanvas
     private static JigsawTable CreateJigsaw(PuzzleImage image)
     {
         var state = Jigsaw.Create(Preset.Of(Difficulty.Easy), 12, false, true);
-        foreach (var piece in (int[])[0, 1, 2, 4, 5, 7, 8, 9, 10, 11])
+        // Every piece a little away from the middle, so that the shapes are easy to see.
+        for (var piece = 0; piece < state.Geometry.Count; piece++)
         {
-            state = Jigsaw.Drop(state, state.GroupOf(piece).Id, default, 0.001).State;
+            var center = state.Geometry.CellOf(piece).Center;
+            state = Jigsaw.Drop(state, piece, new Vector((center.X - 0.5) * 0.22, (center.Y - 0.5) * 0.22), 0).State;
         }
 
-        state = Jigsaw.Drop(state, 6, new Vector(0.09, -0.1), 0).State;
-        state = Jigsaw.Drop(state, 3, new Vector(0.06, -0.05), 0).State;
         var table = new JigsawTable(image) { ReduceMotion = true, StartFitted = true };
         table.Show(state);
         return table;

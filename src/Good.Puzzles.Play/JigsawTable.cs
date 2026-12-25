@@ -12,6 +12,7 @@ public sealed class JigsawTable : Table
     private const double FlashSeconds = 0.45;
     private const double RevealSeconds = 0.6;
     private const float FingerReach = 11;
+    private const int SmallSteps = 4;
     private readonly PuzzleImage _image;
     private readonly SKShader _shader;
     private readonly SKPaint _fill = new() { IsAntialias = true };
@@ -116,13 +117,26 @@ public sealed class JigsawTable : Table
         Invalidate();
     }
 
-    /// <summary>Moves the chosen group a small step without joining anything.</summary>
+    /// <summary>Moves the chosen group one step without joining anything: a whole piece while the way is long, otherwise a quarter.</summary>
     public void Nudge(int x, int y)
     {
         if (Selected is { } group)
         {
-            var step = State!.Geometry.ShorterCell / 4;
+            var way = WayToFit() ?? default;
+            var step = SmallStep * ((way.X * x) + (way.Y * y) > (SmallSteps - 0.5) * SmallStep ? SmallSteps : 1);
             Finish(group.Id, group.Offset + new Vector(x * step, y * step), 0);
+        }
+    }
+
+    /// <summary>How often each arrow has to be pressed until the chosen group fits. Negative is left and up.</summary>
+    public (int X, int Y)? StepsToFit()
+    {
+        return WayToFit() is { } way ? (Presses(way.X), Presses(way.Y)) : null;
+
+        int Presses(double length)
+        {
+            var (large, small) = Math.DivRem((int)Math.Round(Math.Abs(length) / SmallStep), SmallSteps);
+            return Math.Sign(length) * (large + small);
         }
     }
 
@@ -264,7 +278,8 @@ public sealed class JigsawTable : Table
 
     protected override Camera Limit(Camera camera)
     {
-        var area = State?.Workspace ?? new Box(0, 0, 1, 1);
+        // The middle of the view stays above the board or a piece's surroundings, so nobody gets lost on an empty mat.
+        var area = State?.VisibleBounds() ?? new Box(0, 0, 1, 1);
         return new Camera(Math.Clamp(camera.CenterX, area.Left, area.Right), Math.Clamp(camera.CenterY, area.Top, area.Bottom), Math.Clamp(camera.Zoom, ZoomRange.Min, ZoomRange.Max));
     }
 
@@ -353,6 +368,8 @@ public sealed class JigsawTable : Table
 
         base.Dispose(disposing);
     }
+
+    private double SmallStep => State!.Geometry.ShorterCell / SmallSteps;
 
     private double GenerousSnap => 0.35 * State!.Geometry.ShorterCell;
 

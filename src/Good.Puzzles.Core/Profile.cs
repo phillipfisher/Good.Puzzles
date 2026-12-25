@@ -140,7 +140,8 @@ public sealed record Profile
             return this;
         }
 
-        next = next with { Revision = current.Revision + 1, Updated = now > current.Updated ? now : current.Updated };
+        // Where the player looks is stored on its own, so a step made from an older copy must not undo it.
+        next = next with { BoardCamera = current.BoardCamera, PreviewCamera = current.PreviewCamera, Revision = current.Revision + 1, Updated = now > current.Updated ? now : current.Updated };
         var profile = this with { Attempts = Attempts.Replace(current, next) };
         return next.IsCompleted ? profile.Count(next) : profile;
     }

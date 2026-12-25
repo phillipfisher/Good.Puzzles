@@ -36,8 +36,14 @@
     <TrimMode>partial</TrimMode>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- Android cuts adaptive icons to a circle, so the four pieces must be smaller there. -->
+    <IconScale>1</IconScale>
+    <IconScale Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">0.62</IconScale>
+  </PropertyGroup>
+
   <ItemGroup>
-    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.86" Color="#070A3C" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="$(IconScale)" Color="#070A3C" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#101344" BaseSize="160,160" />
     <!-- The reviewed starter pictures, copied by eng/sync_content.py from the pinned Good.Puzzles.Content commit. -->
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

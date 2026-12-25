@@ -21,6 +21,7 @@ public partial class PlayPage : AppPage
     private SlidingTable? _sliding;
     private JigsawTable? _jigsaw;
     private bool _loading;
+    private bool _isGone;
     private bool _isBoxTopOpen;
     private bool _isSteering;
     private string? _news;
@@ -63,6 +64,7 @@ public partial class PlayPage : AppPage
         base.OnHandlerChanged();
         if (Handler is null)
         {
+            _isGone = true;
             Board.Table = null;
             _sliding?.Dispose();
             _jigsaw?.Dispose();
@@ -219,7 +221,8 @@ public partial class PlayPage : AppPage
             return;
         }
 
-        if (Handler is null || Game?.Profile.Find(_id) is null)
+        // The page may have been left while the picture was decoded.
+        if (_isGone || Game?.Profile.Find(_id) is null)
         {
             _image?.Dispose();
             _image = null;
@@ -364,12 +367,17 @@ public partial class PlayPage : AppPage
         get
         {
             var name = Text.Format(S.PieceName, _jigsaw!.SelectedPiece!.Value + 1);
-            if (!_isSteering || _jigsaw.WayToFit() is not { } way)
+            if (!_isSteering)
             {
                 return Text.Format(S.PieceChosen, name);
             }
 
-            var steps = Text.WayOf(way, _jigsaw.State!.Geometry.ShorterCell / 4);
+            if (_jigsaw.StepsToFit() is not { } way)
+            {
+                return Text.Format(S.PieceTurn, name);
+            }
+
+            var steps = Text.WayOf(way.X, way.Y);
             return steps.Length == 0 ? Text.Format(S.PieceClose, name) : Text.Format(S.PieceWay, name, steps);
         }
     }

@@ -73,10 +73,9 @@ public static class Text
         return string.Join(", ", parts);
     }
 
-    /// <summary>"4 right, 2 up" in the steps of the move buttons, or an empty text when it is close enough.</summary>
-    public static string WayOf(Vector way, double step)
+    /// <summary>"4 right, 2 up" in presses of the move buttons, or an empty text when it is close enough.</summary>
+    public static string WayOf(int x, int y)
     {
-        var (x, y) = ((int)Math.Round(way.X / step), (int)Math.Round(way.Y / step));
         var parts = new List<string>();
         if (x != 0)
         {

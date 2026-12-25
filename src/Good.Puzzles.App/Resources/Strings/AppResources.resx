@@ -68,13 +68,13 @@
   <data name="GuardStartOver" xml:space="preserve"><value>Start “{0}” over</value></data>
   <data name="BoxTop" xml:space="preserve"><value>Box Top</value></data>
   <data name="BoxTopBack" xml:space="preserve"><value>Puzzle</value></data>
-  <data name="BoxTopOpen" xml:space="preserve"><value>Showing the box top. Your puzzle is waiting.</value></data>
+  <data name="BoxTopOpen" xml:space="preserve"><value>Box top. Your puzzle is waiting.</value></data>
   <data name="ShakeItUp" xml:space="preserve"><value>Shake It Up</value></data>
   <data name="ShakeNothing" xml:space="preserve"><value>Nothing loose to shake.</value></data>
   <data name="ShakeDone" xml:space="preserve"><value>The loose pieces are spread out again.</value></data>
   <data name="EdgesOnly" xml:space="preserve"><value>Edges Only</value></data>
   <data name="ShowAll" xml:space="preserve"><value>Show All</value></data>
-  <data name="EdgesOn" xml:space="preserve"><value>Only edge pieces are shown.</value></data>
+  <data name="EdgesOn" xml:space="preserve"><value>Only edges ·</value></data>
   <data name="FitView" xml:space="preserve"><value>Fit View</value></data>
   <data name="Rotate" xml:space="preserve"><value>Rotate</value></data>
   <data name="Place" xml:space="preserve"><value>Place</value></data>
@@ -92,12 +92,13 @@
   <data name="PieceChosen" xml:space="preserve"><value>{0} selected. Tap where it should go.</value></data>
   <data name="PieceWay" xml:space="preserve"><value>{0} selected. To fit: {1}.</value></data>
   <data name="PieceClose" xml:space="preserve"><value>{0} selected. It is close enough. Choose Place.</value></data>
+  <data name="PieceTurn" xml:space="preserve"><value>{0} selected. Rotate it to fit another piece.</value></data>
   <data name="WayRight" xml:space="preserve"><value>{0} right</value></data>
   <data name="WayLeft" xml:space="preserve"><value>{0} left</value></data>
   <data name="WayDown" xml:space="preserve"><value>{0} down</value></data>
   <data name="WayUp" xml:space="preserve"><value>{0} up</value></data>
   <data name="Joined" xml:space="preserve"><value>Snapped together</value></data>
-  <data name="JoinedCount" xml:space="preserve"><value>{0} of {1} pieces joined</value></data>
+  <data name="JoinedCount" xml:space="preserve"><value>{0} of {1} joined</value></data>
   <data name="MovesOne" xml:space="preserve"><value>1 move</value></data>
   <data name="Moves" xml:space="preserve"><value>{0} moves</value></data>
   <data name="Tile" xml:space="preserve"><value>Tile {0}, row {1}, column {2}</value></data>
@@ -106,7 +107,7 @@
   <data name="TileLeft" xml:space="preserve"><value>can move left</value></data>
   <data name="TileRight" xml:space="preserve"><value>can move right</value></data>
   <data name="EmptyPlace" xml:space="preserve"><value>Empty place, row {0}, column {1}</value></data>
-  <data name="Goal" xml:space="preserve"><value>Goal: the numbers in order from the top left, with the empty place at the bottom right.</value></data>
+  <data name="Goal" xml:space="preserve"><value>Put the numbers in order, gap last.</value></data>
   <data name="DoneTitle" xml:space="preserve"><value>Puzzle complete!</value></data>
   <data name="PlayAgain" xml:space="preserve"><value>Replay</value></data>
   <data name="ChangeDifficulty" xml:space="preserve"><value>Change difficulty</value></data>
