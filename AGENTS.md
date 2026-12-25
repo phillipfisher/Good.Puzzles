@@ -1,5 +1,5 @@
 # Agent instructions — Good Puzzles
-Read CLAUDE.md and all docs linked from README.md before implementing. Phillip's current instructions override stale descriptive portfolio text: sliding puzzles, not magic squares, and jigsaws. Never implement magic squares in v1.
+Read CLAUDE.md and all docs linked from README.md before implementing. The owner-confirmed scope is sliding picture/number puzzles and traditional jigsaws, reflected in upstream catalog revision 3. Never implement magic squares in v1.
 
 - C#/.NET MAUI + SkiaSharp; use actual compatible Good.Frame/Good.Family packages and shared shell, not fake APIs or direct family DB access. Preserve exact IDs. Game owns saves and content only.
 - No ads, IAP, monetization, telemetry, accounts, tracking, forced network, clocks/lives/energy, or cloud service. No profile management here.

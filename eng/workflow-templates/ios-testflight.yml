@@ -1,4 +1,4 @@
-# Replace c2b3e1bd7c2ed67c39a999ec02b15be7582741e2 with the full verified reference commit.
+# Replace f7664da5c2914922639b193e8922aeb918cd4d13 with the full verified reference commit.
 # Adapt the runner labels to this app's validated build infrastructure.
 name: iOS TestFlight
 on:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   release:
-    uses: phillipfisher/Good.Games/.github/workflows/ios-testflight.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    uses: phillipfisher/Good.Games/.github/workflows/ios-testflight.yml@f7664da5c2914922639b193e8922aeb918cd4d13
     with:
       runner: xcode-27
       test_runner: ubuntu-latest

@@ -1,7 +1,20 @@
 {
-  "observedDate":"2026-12-24",
-  "goodGames":{"repository":"https://github.com/phillipfisher/Good.Games","commit":"c2b3e1bd7c2ed67c39a999ec02b15be7582741e2"},
-  "goodFrame":{"repository":"https://github.com/phillipfisher/Good.Frame","commit":"5f7a42af8eced642c52f9dcb571eae48812f56e2","observedVersion":"0.1.0-preview.2"},
-  "goodFamily":{"repository":"https://github.com/phillipfisher/Good.Family","commit":"315760b664793fe4c56a5fa41467139c726257da","warning":"Delete guard requires client preview.3 or later; verify compatible Good.Frame."},
-  "gameId":"good-puzzles"
+  "observedDate": "2026-12-25",
+  "goodGames": {
+    "repository": "https://github.com/phillipfisher/Good.Games",
+    "commit": "f7664da5c2914922639b193e8922aeb918cd4d13",
+    "observedVersion": "1.8.1"
+  },
+  "goodFrame": {
+    "repository": "https://github.com/phillipfisher/Good.Frame",
+    "commit": "b15d4d1eb96bd12e53fe8b7fe9dbbcc52ae705f0",
+    "observedVersion": "0.1.0-preview.4"
+  },
+  "goodFamily": {
+    "repository": "https://github.com/phillipfisher/Good.Family",
+    "commit": "d45deec868ee999091c69a3e3fbc90184ba8603e",
+    "observedVersion": "0.1.0-preview.4",
+    "note": "Delete protection introduced in preview.3; retained in preview.4. New package and device validation pending."
+  },
+  "gameId": "good-puzzles"
 }

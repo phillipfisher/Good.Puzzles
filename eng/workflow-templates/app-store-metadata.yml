@@ -1,4 +1,4 @@
-# Replace c2b3e1bd7c2ed67c39a999ec02b15be7582741e2 with the full verified reference commit.
+# Replace f7664da5c2914922639b193e8922aeb918cd4d13 with the full verified reference commit.
 name: Apple App Store Connect Metadata Upload
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ permissions:
   contents: read
 jobs:
   metadata:
-    uses: phillipfisher/Good.Games/.github/workflows/app-store-metadata.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    uses: phillipfisher/Good.Games/.github/workflows/app-store-metadata.yml@f7664da5c2914922639b193e8922aeb918cd4d13
     with:
       version: ${{ inputs.version }}
       apply_changes: ${{ inputs.apply_changes }}
