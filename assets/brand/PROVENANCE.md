@@ -1,0 +1,2 @@
+# Icon provenance
+The two canonical MAUI icon layers in this directory are byte-for-byte copies from Good.Games commit c2b3e1bd7c2ed67c39a999ec02b15be7582741e2, assets/icons/candidates/good-puzzles/appicon.svg and appiconfg.svg. All nine icons owner-approved December 24, 2026; legacy candidates path not pending approval. Retain original viewboxes; copy into app Resources/AppIcon during implementation and verify built composite & small-size legibility. This is not an App Store export. No new logo design.

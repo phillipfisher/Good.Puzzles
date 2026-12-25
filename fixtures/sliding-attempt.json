@@ -1,0 +1,44 @@
+{
+  "attemptId": "11111111-1111-4111-8111-111111111111",
+  "boardCamera": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "zoom": 1
+  },
+  "columns": 3,
+  "content": {
+    "id": "autumn-village",
+    "sha256": "97a0d8f60e4a31691df44c208c089abe30a415fb7a28c1c06b0e2eebbf42140d",
+    "version": "1.0.0"
+  },
+  "createdUtc": "2026-12-24T00:00:00Z",
+  "mode": "sliding-picture",
+  "moveCount": 1,
+  "previewCamera": {
+    "centerX": 0.5,
+    "centerY": 0.5,
+    "zoom": 1
+  },
+  "revision": 1,
+  "rotationEnabled": false,
+  "rows": 3,
+  "rulesVersion": 1,
+  "schemaVersion": 1,
+  "seed": "0000000000000042",
+  "sliding": {
+    "numberOverlay": false,
+    "permutation": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      8
+    ]
+  },
+  "status": "active",
+  "updatedUtc": "2026-12-24T00:00:01Z"
+}

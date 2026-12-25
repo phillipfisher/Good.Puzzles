@@ -1,0 +1,7 @@
+{
+  "observedDate":"2026-12-24",
+  "goodGames":{"repository":"https://github.com/phillipfisher/Good.Games","commit":"c2b3e1bd7c2ed67c39a999ec02b15be7582741e2"},
+  "goodFrame":{"repository":"https://github.com/phillipfisher/Good.Frame","commit":"5f7a42af8eced642c52f9dcb571eae48812f56e2","observedVersion":"0.1.0-preview.2"},
+  "goodFamily":{"repository":"https://github.com/phillipfisher/Good.Family","commit":"315760b664793fe4c56a5fa41467139c726257da","warning":"Delete guard requires client preview.3 or later; verify compatible Good.Frame."},
+  "gameId":"good-puzzles"
+}

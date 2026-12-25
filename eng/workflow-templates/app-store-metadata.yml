@@ -1,0 +1,32 @@
+# Replace c2b3e1bd7c2ed67c39a999ec02b15be7582741e2 with the full verified reference commit.
+name: Apple App Store Connect Metadata Upload
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact App Store marketing version
+        required: true
+        type: string
+      apply_changes:
+        description: Apply metadata (unchecked = read-only preview)
+        type: boolean
+        default: false
+        required: true
+      upload_screenshots:
+        description: Upload reviewed appstore/assets screenshots too
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  metadata:
+    uses: phillipfisher/Good.Games/.github/workflows/app-store-metadata.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    with:
+      version: ${{ inputs.version }}
+      apply_changes: ${{ inputs.apply_changes }}
+      upload_screenshots: ${{ inputs.upload_screenshots }}
+    secrets:
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}

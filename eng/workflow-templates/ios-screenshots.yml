@@ -1,0 +1,12 @@
+# Replace c2b3e1bd7c2ed67c39a999ec02b15be7582741e2 with the full verified reference commit.
+# Adapt runner label to this app's validated simulator infrastructure.
+name: Screenshot Maker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    uses: phillipfisher/Good.Games/.github/workflows/ios-screenshots.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    with:
+      runner: xcode-27

@@ -1,0 +1,144 @@
+{
+  "attempts": [
+    {
+      "attemptId": "11111111-1111-4111-8111-111111111111",
+      "boardCamera": {
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoom": 1
+      },
+      "columns": 3,
+      "content": {
+        "id": "autumn-village",
+        "sha256": "97a0d8f60e4a31691df44c208c089abe30a415fb7a28c1c06b0e2eebbf42140d",
+        "version": "1.0.0"
+      },
+      "createdUtc": "2026-12-24T00:00:00Z",
+      "mode": "sliding-picture",
+      "moveCount": 1,
+      "previewCamera": {
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoom": 1
+      },
+      "revision": 1,
+      "rotationEnabled": false,
+      "rows": 3,
+      "rulesVersion": 1,
+      "schemaVersion": 1,
+      "seed": "0000000000000042",
+      "sliding": {
+        "numberOverlay": false,
+        "permutation": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0,
+          8
+        ]
+      },
+      "status": "active",
+      "updatedUtc": "2026-12-24T00:00:01Z"
+    },
+    {
+      "attemptId": "22222222-2222-4222-8222-222222222222",
+      "boardCamera": {
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoom": 1
+      },
+      "columns": 2,
+      "content": {
+        "id": "autumn-village",
+        "sha256": "97a0d8f60e4a31691df44c208c089abe30a415fb7a28c1c06b0e2eebbf42140d",
+        "version": "1.0.0"
+      },
+      "createdUtc": "2026-12-24T00:00:00Z",
+      "jigsaw": {
+        "boardAssist": true,
+        "geometrySeed": "0000000000000042",
+        "geometryVersion": 1,
+        "groups": [
+          {
+            "id": 0,
+            "members": [
+              0,
+              1
+            ],
+            "placed": false,
+            "q": 0,
+            "tx": 0.2,
+            "ty": -0.1,
+            "z": 0
+          },
+          {
+            "id": 2,
+            "members": [
+              2
+            ],
+            "placed": true,
+            "q": 0,
+            "tx": 0,
+            "ty": 0,
+            "z": 1
+          },
+          {
+            "id": 3,
+            "members": [
+              3
+            ],
+            "placed": false,
+            "q": 0,
+            "tx": 1.2,
+            "ty": 0.3,
+            "z": 2
+          }
+        ],
+        "shakeCounter": 1,
+        "showEdgesOnly": false,
+        "workspace": [
+          -1.2,
+          -1.2,
+          2.2,
+          2.2
+        ]
+      },
+      "mode": "jigsaw",
+      "moveCount": 2,
+      "previewCamera": {
+        "centerX": 0.5,
+        "centerY": 0.5,
+        "zoom": 1
+      },
+      "revision": 1,
+      "rotationEnabled": false,
+      "rows": 2,
+      "rulesVersion": 1,
+      "schemaVersion": 1,
+      "seed": "0000000000000042",
+      "status": "active",
+      "updatedUtc": "2026-12-24T00:00:01Z"
+    }
+  ],
+  "completionRecords": [],
+  "earnedFrameIds": [],
+  "equippedFrameId": null,
+  "pendingRewardIds": [],
+  "preferences": {
+    "appearance": "system",
+    "defaultDifficulty": "easy",
+    "haptics": true,
+    "jigsawBoardAssist": "preset",
+    "jigsawRotation": false,
+    "mat": "default",
+    "showMoveCount": false,
+    "slidingNumberOverlay": "preset",
+    "sound": true
+  },
+  "revision": 3,
+  "schemaVersion": 1
+}

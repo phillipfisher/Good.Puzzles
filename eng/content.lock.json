@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/phillipfisher/Good.Puzzles.Content",
+  "commit": "af138cf04958857b5fb415c81437322d0b9ea7e0",
+  "catalogPath": "catalog.json",
+  "catalogSha256": "fd23f4d5a30e3c891595250f2eb02fd1400dad576bc49764d097bb2bdcc853f6",
+  "catalogRevision": 1,
+  "packages": [
+    {
+      "path": "packages/autumn-village/1.0.0.goodpuzzle",
+      "id": "autumn-village",
+      "version": "1.0.0",
+      "sha256": "97a0d8f60e4a31691df44c208c089abe30a415fb7a28c1c06b0e2eebbf42140d",
+      "bytes": 797772
+    },
+    {
+      "path": "packages/coral-reef/1.0.0.goodpuzzle",
+      "id": "coral-reef",
+      "version": "1.0.0",
+      "sha256": "aaf5270824831acdc06082e2711e77e04685eb851f491c551f6a38f2cf052147",
+      "bytes": 716436
+    },
+    {
+      "path": "packages/country-railway/1.0.0.goodpuzzle",
+      "id": "country-railway",
+      "version": "1.0.0",
+      "sha256": "3e5378ac7df7968ef978ca21abd60def9004f69bc8754bb28ad6452d1e2cc8d1",
+      "bytes": 619632
+    },
+    {
+      "path": "packages/happy-duck/1.0.0.goodpuzzle",
+      "id": "happy-duck",
+      "version": "1.0.0",
+      "sha256": "8a3c3eb105b7c94a751beb9cde63de54969e3b268aee0511c9467be84b5b173b",
+      "bytes": 182560
+    },
+    {
+      "path": "packages/kitten-wagon/1.0.0.goodpuzzle",
+      "id": "kitten-wagon",
+      "version": "1.0.0",
+      "sha256": "0e55413ad9064720939f8bd858014348b8bac5088e0979020d1416c9b8f96a82",
+      "bytes": 422082
+    },
+    {
+      "path": "packages/sunflower-farm/1.0.0.goodpuzzle",
+      "id": "sunflower-farm",
+      "version": "1.0.0",
+      "sha256": "39cdfd4b9323ef9a6c841f5d061a751402a142716a3b1ea89b89bcaf1637c3de",
+      "bytes": 673777
+    }
+  ]
+}

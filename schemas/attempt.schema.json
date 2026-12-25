@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "jigsaw"
+          ]
+        },
+        "properties": {
+          "rotationEnabled": {
+            "const": false
+          }
+        },
+        "required": [
+          "sliding"
+        ]
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "jigsaw"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "sliding"
+          ]
+        },
+        "properties": {
+          "content": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "jigsaw"
+        ]
+      }
+    },
+    {
+      "else": {
+        "properties": {
+          "content": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "sliding-number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "attemptId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "boardCamera": {
+      "additionalProperties": false,
+      "properties": {
+        "centerX": {
+          "maximum": 16,
+          "minimum": -16,
+          "type": "number"
+        },
+        "centerY": {
+          "maximum": 16,
+          "minimum": -16,
+          "type": "number"
+        },
+        "zoom": {
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "type": "number"
+        }
+      },
+      "required": [
+        "centerX",
+        "centerY",
+        "zoom"
+      ],
+      "type": "object"
+    },
+    "columns": {
+      "maximum": 16,
+      "minimum": 2,
+      "type": "integer"
+    },
+    "content": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "version": {
+              "pattern": "^\\d+\\.\\d+\\.\\d+$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "createdUtc": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "jigsaw": {
+      "additionalProperties": false,
+      "properties": {
+        "boardAssist": {
+          "type": "boolean"
+        },
+        "canonicalEdges": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^[hv]-[0-9]+-[0-9]+$",
+                "type": "string"
+              },
+              "segments": {
+                "items": {
+                  "items": {
+                    "items": {
+                      "maximum": 16,
+                      "minimum": -16,
+                      "type": "number"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "maxItems": 12,
+                "minItems": 1,
+                "type": "array"
+              },
+              "start": {
+                "items": {
+                  "maximum": 16,
+                  "minimum": -16,
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "start",
+              "segments"
+            ],
+            "type": "object"
+          },
+          "maxItems": 480,
+          "type": "array"
+        },
+        "geometrySeed": {
+          "pattern": "^[a-f0-9]{16}$",
+          "type": "string"
+        },
+        "geometryVersion": {
+          "const": 1
+        },
+        "groups": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "maximum": 255,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "members": {
+                "items": {
+                  "maximum": 255,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 256,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "placed": {
+                "type": "boolean"
+              },
+              "q": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "tx": {
+                "maximum": 16,
+                "minimum": -16,
+                "type": "number"
+              },
+              "ty": {
+                "maximum": 16,
+                "minimum": -16,
+                "type": "number"
+              },
+              "z": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "members",
+              "q",
+              "tx",
+              "ty",
+              "placed",
+              "z"
+            ],
+            "type": "object"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "type": "array"
+        },
+        "shakeCounter": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "showEdgesOnly": {
+          "type": "boolean"
+        },
+        "workspace": {
+          "items": {
+            "maximum": 16,
+            "minimum": -16,
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "geometryVersion",
+        "geometrySeed",
+        "groups",
+        "workspace",
+        "shakeCounter",
+        "showEdgesOnly",
+        "boardAssist"
+      ],
+      "type": "object"
+    },
+    "mode": {
+      "enum": [
+        "sliding-picture",
+        "sliding-number",
+        "jigsaw"
+      ]
+    },
+    "moveCount": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "previewCamera": {
+      "additionalProperties": false,
+      "properties": {
+        "centerX": {
+          "maximum": 16,
+          "minimum": -16,
+          "type": "number"
+        },
+        "centerY": {
+          "maximum": 16,
+          "minimum": -16,
+          "type": "number"
+        },
+        "zoom": {
+          "exclusiveMinimum": 0,
+          "maximum": 4096,
+          "type": "number"
+        }
+      },
+      "required": [
+        "centerX",
+        "centerY",
+        "zoom"
+      ],
+      "type": "object"
+    },
+    "revision": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "rotationEnabled": {
+      "type": "boolean"
+    },
+    "rows": {
+      "maximum": 16,
+      "minimum": 2,
+      "type": "integer"
+    },
+    "rulesVersion": {
+      "const": 1
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "seed": {
+      "pattern": "^[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "sliding": {
+      "additionalProperties": false,
+      "properties": {
+        "numberOverlay": {
+          "type": "boolean"
+        },
+        "permutation": {
+          "items": {
+            "maximum": 63,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 64,
+          "minItems": 4,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "permutation",
+        "numberOverlay"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "completed"
+      ]
+    },
+    "updatedUtc": {
+      "format": "date-time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "attemptId",
+    "revision",
+    "mode",
+    "content",
+    "rows",
+    "columns",
+    "rotationEnabled",
+    "seed",
+    "rulesVersion",
+    "createdUtc",
+    "updatedUtc",
+    "status",
+    "moveCount",
+    "boardCamera",
+    "previewCamera"
+  ],
+  "type": "object"
+}

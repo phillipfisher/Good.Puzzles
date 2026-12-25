@@ -1,0 +1,27 @@
+# Replace c2b3e1bd7c2ed67c39a999ec02b15be7582741e2 with the full verified reference commit.
+# Adapt the runner labels to this app's validated build infrastructure.
+name: iOS TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_upload:
+        description: Build, sign and upload to TestFlight (not App Review)
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+jobs:
+  release:
+    uses: phillipfisher/Good.Games/.github/workflows/ios-testflight.yml@c2b3e1bd7c2ed67c39a999ec02b15be7582741e2
+    with:
+      runner: xcode-27
+      test_runner: ubuntu-latest
+      confirm_upload: ${{ inputs.confirm_upload }}
+    secrets:
+      APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
