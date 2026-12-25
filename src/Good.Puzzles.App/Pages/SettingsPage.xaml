@@ -13,18 +13,9 @@
                 <Label Text="{x:Static s:AppResources.GroupPlay}" Style="{StaticResource Heading}" />
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="12">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
-                            <Label Text="{x:Static s:AppResources.DefaultDifficulty}" VerticalOptions="Center" />
-                            <Picker x:Name="DifficultyPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.DefaultDifficulty}" AutomationId="difficulty" />
-                        </Grid>
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
-                            <Label Text="{x:Static s:AppResources.OptionNumbers}" VerticalOptions="Center" />
-                            <Picker x:Name="NumbersPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.OptionNumbers}" AutomationId="numbers" />
-                        </Grid>
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
-                            <Label Text="{x:Static s:AppResources.OptionAssist}" VerticalOptions="Center" />
-                            <Picker x:Name="AssistPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.OptionAssist}" AutomationId="assist" />
-                        </Grid>
+                        <c:ChoiceRow x:Name="DifficultyRow" Title="{x:Static s:AppResources.DefaultDifficulty}" Key="difficulty" />
+                        <c:ChoiceRow x:Name="NumbersRow" Title="{x:Static s:AppResources.OptionNumbers}" Key="numbers" />
+                        <c:ChoiceRow x:Name="AssistRow" Title="{x:Static s:AppResources.OptionAssist}" Key="assist" />
                         <c:SwitchRow x:Name="RotationRow" Title="{x:Static s:AppResources.OptionRotation}" Note="{x:Static s:AppResources.OptionRotationNote}" Key="rotation" />
                         <c:SwitchRow x:Name="MovesRow" Title="{x:Static s:AppResources.ShowMoves}" Note="{x:Static s:AppResources.ShowMovesNote}" Key="moves" />
                     </VerticalStackLayout>
@@ -39,10 +30,7 @@
                 <Label Text="{x:Static s:AppResources.GroupLook}" Style="{StaticResource Heading}" />
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="12">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
-                            <Label Text="{x:Static s:AppResources.Appearance}" VerticalOptions="Center" />
-                            <Picker x:Name="AppearancePicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.Appearance}" AutomationId="appearance" />
-                        </Grid>
+                        <c:ChoiceRow x:Name="AppearanceRow" Title="{x:Static s:AppResources.Appearance}" Key="appearance" />
                         <c:SwitchRow x:Name="ContrastRow" Title="{x:Static s:AppResources.HighContrast}" Note="{x:Static s:AppResources.HighContrastNote}" Key="contrast" />
                         <Label Text="{x:Static s:AppResources.MotionNote}" Style="{StaticResource Note}" />
                     </VerticalStackLayout>

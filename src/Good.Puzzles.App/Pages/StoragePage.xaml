@@ -14,10 +14,7 @@
                     <VerticalStackLayout Spacing="12">
                         <Label x:Name="UsedLabel" AutomationId="used" />
                         <Label x:Name="BundledLabel" Style="{StaticResource Note}" />
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
-                            <Label Text="{x:Static s:AppResources.StorageLimit}" VerticalOptions="Center" />
-                            <Picker x:Name="LimitPicker" Grid.Column="1" MinimumWidthRequest="130" MinimumHeightRequest="48" SelectedIndexChanged="OnLimit" SemanticProperties.Description="{x:Static s:AppResources.StorageLimit}" AutomationId="limit" />
-                        </Grid>
+                        <c:ChoiceRow x:Name="LimitRow" Title="{x:Static s:AppResources.StorageLimit}" Key="limit" />
                         <c:SwitchRow x:Name="CellularRow" Title="{x:Static s:AppResources.Cellular}" Note="{x:Static s:AppResources.CellularNote}" Key="cellular" />
                     </VerticalStackLayout>
                 </Border>

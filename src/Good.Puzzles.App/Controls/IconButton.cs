@@ -20,6 +20,7 @@ public enum Icon
     Place,
     Find,
     Close,
+    Choose,
 }
 
 /// <summary>A real button with a drawn icon and, unless it is compact, its name below.</summary>
@@ -212,6 +213,10 @@ public sealed class IconView : SceneCanvas
             case Icon.Close:
                 canvas.DrawLine(5.5f, 5.5f, 18.5f, 18.5f, line);
                 canvas.DrawLine(18.5f, 5.5f, 5.5f, 18.5f, line);
+                break;
+            case Icon.Choose:
+                Lines(canvas, line, (7, 9), (12, 4), (17, 9));
+                Lines(canvas, line, (7, 15), (12, 20), (17, 15));
                 break;
             case Icon.Place:
                 Lines(canvas, line, (4.5f, 12.5f), (10, 18), (19.5f, 6.5f));

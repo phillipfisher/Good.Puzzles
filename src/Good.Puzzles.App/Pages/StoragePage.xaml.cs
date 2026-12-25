@@ -8,27 +8,25 @@ namespace Good.Puzzles.App.Pages;
 /// <summary>Downloaded pictures of all players on this device. Nothing here can touch progress.</summary>
 public partial class StoragePage : AppPage
 {
-    private bool _updating;
     private bool _busy;
 
     public StoragePage()
     {
         InitializeComponent();
         Prepare();
-        LimitPicker.ItemsSource = LibrarySettings.Limits.Select(l => Text.Format(S.StorageLimitValue, l)).ToList();
+        LimitRow.Options = LibrarySettings.Limits.Select(l => Text.Format(S.StorageLimitValue, l)).ToList();
+        LimitRow.Changed += i => Set(s => s with { LimitMiB = LibrarySettings.Limits[i] });
         CellularRow.Changed += on => Set(s => s with { AllowCellular = on });
     }
 
     protected override async void Refresh()
     {
         var library = Host.Library;
-        _updating = true;
         UsedLabel.Text = Text.Format(S.StorageUsed, Text.Megabytes(library.DownloadedBytes), library.Settings.LimitMiB, library.DownloadedCount);
         BundledLabel.Text = Text.Format(S.StorageBundled, library.BundledCount);
-        LimitPicker.SelectedIndex = LibrarySettings.Limits.ToList().IndexOf(library.Settings.LimitMiB);
+        LimitRow.SelectedIndex = LibrarySettings.Limits.ToList().IndexOf(library.Settings.LimitMiB);
         CellularRow.IsOn = library.Settings.AllowCellular;
         CheckLabel.Text = library.Settings.LastCheck is { } last ? Text.Format(S.LastCheck, last.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)) : S.NeverChecked;
-        _updating = false;
         var unused = await library.CountUnusedAsync();
         ClearButton.IsEnabled = unused > 0;
         ClearLabel.Text = unused > 0 ? Text.Format(S.ClearUnusedNote, unused) : S.ClearUnusedNone;
@@ -63,15 +61,6 @@ public partial class StoragePage : AppPage
             {
                 await TellAsync(S.GroupPictures, problem);
             }
-        }
-    }
-
-    private void OnLimit(object? sender, EventArgs e)
-    {
-        if (!_updating && LimitPicker.SelectedIndex >= 0)
-        {
-            var limit = LibrarySettings.Limits[LimitPicker.SelectedIndex];
-            Set(s => s with { LimitMiB = limit });
         }
     }
 

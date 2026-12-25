@@ -109,6 +109,13 @@ public sealed class AppFilesTests
     }
 
     [Fact]
+    public void Choices_use_the_games_own_control()
+    {
+        // The system's own box ignores the colors of the game.
+        Assert.All(Sources(), s => Assert.DoesNotContain("<Picker", s, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Buttons_with_icons_are_described_only_inside()
     {
         // iOS hides the real button when the container around it has a description or hint.

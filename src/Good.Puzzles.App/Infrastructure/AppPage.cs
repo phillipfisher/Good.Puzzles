@@ -69,6 +69,31 @@ public abstract class AppPage : ContentPage
 
     protected Task TellAsync(string title, string message) => ShowAsync(new Sheet(title, message, S.Ok, null));
 
+    /// <summary>One of several values, or null when the player keeps what is chosen now.</summary>
+    internal async Task<int?> ChooseAsync(string title, IReadOnlyList<string> options, int current)
+    {
+        int? result = null;
+        var list = new VerticalStackLayout { Spacing = 8 };
+        var sheet = new Sheet(title, string.Empty, null, S.Cancel, list);
+        for (var i = 0; i < options.Count; i++)
+        {
+            var index = i;
+            var button = new Button { Text = options[i], AutomationId = "choice-" + i };
+            button.SetDynamicResource(StyleProperty, i == current ? "Primary" : "Secondary");
+            button.MinimumHeightRequest = 52;
+            SemanticProperties.SetDescription(button, i == current ? $"{options[i]}, {S.PieceSelected}" : options[i]);
+            button.Clicked += (_, _) =>
+            {
+                result ??= index;
+                sheet.Dismiss();
+            };
+            list.Add(button);
+        }
+
+        await ShowAsync(sheet);
+        return result;
+    }
+
     /// <summary>
     /// For everything that destroys progress: first the Family PIN when a parent asked for it, then the game's own question.
     /// </summary>

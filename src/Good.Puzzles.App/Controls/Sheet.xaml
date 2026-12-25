@@ -5,7 +5,7 @@
       SafeAreaEdges="None">
     <BoxView Color="#B0101824" AutomationProperties.IsInAccessibleTree="False" />
     <Grid SafeAreaEdges="All" Padding="16">
-        <Border Style="{StaticResource Card}" Padding="20" MaximumWidthRequest="520" HorizontalOptions="Center" VerticalOptions="Center">
+        <Border x:Name="Panel" Style="{StaticResource Card}" Padding="20" MaximumWidthRequest="520" HorizontalOptions="Center" VerticalOptions="Center">
             <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
                 <Label x:Name="TitleLabel" Style="{StaticResource Title}" />
                 <ScrollView x:Name="Scroller" Grid.Row="1">

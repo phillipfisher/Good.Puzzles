@@ -5,22 +5,31 @@ public partial class Sheet : Grid
 {
     private readonly TaskCompletionSource<bool> _result = new();
 
-    public Sheet(string title, string message, string yes, string? no, View? body = null)
+    public Sheet(string title, string message, string? yes, string? no, View? body = null)
     {
         InitializeComponent();
         TitleLabel.Text = title;
         MessageLabel.Text = message;
         MessageLabel.IsVisible = message.Length > 0;
         YesButton.Text = yes;
+        YesButton.IsVisible = yes is not null;
         NoButton.Text = no;
         NoButton.IsVisible = no is not null;
         Body.Content = body;
         Body.IsVisible = body is not null;
         HasNo = no is not null;
+        if (yes is null)
+        {
+            // A list of choices is as wide as it may be, so that every choice is easy to hit.
+            Panel.HorizontalOptions = LayoutOptions.Fill;
+            Panel.MaximumWidthRequest = 420;
+            NoButton.Margin = new Thickness(0, 4);
+        }
+
         Loaded += (_, _) =>
         {
             TitleLabel.SetSemanticFocus();
-            YesButton.Focus();
+            (yes is null ? NoButton : YesButton).Focus();
         };
     }
 
