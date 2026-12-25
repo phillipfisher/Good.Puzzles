@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           xmlns:p="clr-namespace:Good.Puzzles.App.Pages"
+           x:Class="Good.Puzzles.App.Pages.LibraryPage"
+           Title="{x:Static s:AppResources.Library}">
+    <Grid RowDefinitions="Auto,*">
+        <c:PageHeader x:Name="Header" />
+        <CollectionView x:Name="Gallery" Grid.Row="1" Margin="10,0" SelectionMode="None" ItemSizingStrategy="MeasureAllItems">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout x:Name="Columns" Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <VerticalStackLayout Spacing="8" Padding="6,0,6,6">
+                    <Grid x:Name="Tabs" ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="{x:Static s:AppResources.PicturePuzzles}" Style="{StaticResource Primary}" AutomationId="tab-pictures" />
+                        <Button Grid.Column="1" Text="{x:Static s:AppResources.NumberPuzzles}" Style="{StaticResource Secondary}" Clicked="OnNumbers" AutomationId="tab-numbers" />
+                    </Grid>
+                    <FlexLayout x:Name="Chips" Wrap="Wrap" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.EmptyView>
+                <Label Text="{x:Static s:AppResources.NoPictures}" Padding="20" HorizontalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="p:GalleryItem">
+                    <Grid Padding="6">
+                        <Border Style="{StaticResource Card}" Padding="0">
+                            <Grid>
+                                <VerticalStackLayout InputTransparent="True">
+                                    <Grid HeightRequest="{Binding Side}">
+                                        <Image Source="{Binding Thumbnail}" Aspect="AspectFill" AutomationProperties.IsInAccessibleTree="False" />
+                                        <c:IconView Icon="BoxTop" WidthRequest="64" HeightRequest="64" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding IsRemote}" />
+                                    </Grid>
+                                    <VerticalStackLayout Padding="12,8,12,12">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" AutomationProperties.IsInAccessibleTree="False" />
+                                        <Label Text="{Binding Status}" Style="{StaticResource Note}" AutomationProperties.IsInAccessibleTree="False" />
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                                <Button Style="{StaticResource Cover}" Clicked="OnPicture" AutomationId="{Binding Id}" SemanticProperties.Description="{Binding Description}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</i:AppPage>

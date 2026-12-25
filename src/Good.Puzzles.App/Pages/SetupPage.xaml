@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           x:Class="Good.Puzzles.App.Pages.SetupPage"
+           Title="{x:Static s:AppResources.ChooseDifficulty}">
+    <Grid RowDefinitions="Auto,*">
+        <c:PageHeader x:Name="Header" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="14" MaximumWidthRequest="960">
+                <Grid x:Name="Tabs" ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="{x:Static s:AppResources.PicturePuzzles}" Style="{StaticResource Secondary}" Clicked="OnPictures" AutomationId="tab-pictures" />
+                    <Button Grid.Column="1" Text="{x:Static s:AppResources.NumberPuzzles}" Style="{StaticResource Primary}" AutomationId="tab-numbers" />
+                </Grid>
+                <Grid x:Name="Parts" ColumnSpacing="24" RowSpacing="14">
+                    <Border x:Name="PictureFrame" Style="{StaticResource Card}" Padding="0" HorizontalOptions="Center" VerticalOptions="Start">
+                        <Grid>
+                            <Image x:Name="Picture" Aspect="AspectFill" />
+                            <c:TableView x:Name="Sample" InputTransparent="True" CascadeInputTransparent="True" AutomationProperties.ExcludedWithChildren="True" />
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout x:Name="Choices" Spacing="14">
+                        <Label Text="{x:Static s:AppResources.ChooseDifficulty}" Style="{StaticResource Heading}" />
+                        <Grid x:Name="Sizes" ColumnSpacing="8" RowSpacing="8" />
+                        <Label x:Name="BestLabel" Style="{StaticResource Note}" />
+                        <c:SwitchRow x:Name="RotationRow" Title="{x:Static s:AppResources.OptionRotation}" Note="{x:Static s:AppResources.OptionRotationNote}" Key="rotation" />
+                        <c:SwitchRow x:Name="AssistRow" Title="{x:Static s:AppResources.OptionAssist}" Note="{x:Static s:AppResources.OptionAssistNote}" Key="assist" />
+                        <c:SwitchRow x:Name="NumbersRow" Title="{x:Static s:AppResources.OptionNumbers}" Note="{x:Static s:AppResources.OptionNumbersNote}" Key="numbers" />
+                        <Button x:Name="PlayButton" Style="{StaticResource Primary}" MinimumHeightRequest="64" FontSize="21" Clicked="OnPlay" AutomationId="play" />
+                        <Button x:Name="OverButton" Text="{x:Static s:AppResources.StartOver}" Style="{StaticResource Secondary}" Clicked="OnStartOver" AutomationId="start-over" />
+                        <Button x:Name="UpdateButton" Text="{x:Static s:AppResources.UpdatePicture}" Style="{StaticResource Secondary}" Clicked="OnUpdate" AutomationId="update" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           xmlns:f="clr-namespace:Good.Frame.Controls;assembly=Good.Frame"
+           x:Class="Good.Puzzles.App.Pages.HomePage"
+           Title="{x:Static s:AppResources.AppName}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12,20,28" Spacing="16" MaximumWidthRequest="720">
+            <f:PlayerBadge x:Name="Badge" />
+            <VerticalStackLayout Spacing="2" Padding="0,6">
+                <Label Text="{x:Static s:AppResources.AppName}" Style="{StaticResource Title}" FontSize="38" HorizontalTextAlignment="Center" />
+                <Label Text="{x:Static s:AppResources.Tagline}" Style="{StaticResource Note}" FontSize="17" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+            <Button x:Name="ContinueButton" Style="{StaticResource Primary}" MinimumHeightRequest="72" Clicked="OnContinue" AutomationId="continue" />
+            <Grid x:Name="Modes" ColumnSpacing="14" RowSpacing="14">
+                <Border x:Name="SlidingCard" Style="{StaticResource Card}" Padding="0">
+                    <Grid>
+                        <VerticalStackLayout Padding="14" Spacing="8" InputTransparent="True">
+                            <c:ModeArt HeightRequest="150" WidthRequest="150" HorizontalOptions="Center" />
+                            <Label Text="{x:Static s:AppResources.SlidingPuzzles}" Style="{StaticResource Heading}" HorizontalTextAlignment="Center" AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Text="{x:Static s:AppResources.SlidingNote}" Style="{StaticResource Note}" HorizontalTextAlignment="Center" AutomationProperties.IsInAccessibleTree="False" />
+                        </VerticalStackLayout>
+                        <Button Style="{StaticResource Cover}" Clicked="OnSliding" AutomationId="sliding" SemanticProperties.Description="{x:Static s:AppResources.SlidingPuzzles}" SemanticProperties.Hint="{x:Static s:AppResources.SlidingNote}" />
+                    </Grid>
+                </Border>
+                <Border x:Name="JigsawCard" Style="{StaticResource Card}" Padding="0">
+                    <Grid>
+                        <VerticalStackLayout Padding="14" Spacing="8" InputTransparent="True">
+                            <c:ModeArt IsJigsaw="True" HeightRequest="150" WidthRequest="150" HorizontalOptions="Center" />
+                            <Label Text="{x:Static s:AppResources.JigsawPuzzles}" Style="{StaticResource Heading}" HorizontalTextAlignment="Center" AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Text="{x:Static s:AppResources.JigsawNote}" Style="{StaticResource Note}" HorizontalTextAlignment="Center" AutomationProperties.IsInAccessibleTree="False" />
+                        </VerticalStackLayout>
+                        <Button Style="{StaticResource Cover}" Clicked="OnJigsaw" AutomationId="jigsaw" SemanticProperties.Description="{x:Static s:AppResources.JigsawPuzzles}" SemanticProperties.Hint="{x:Static s:AppResources.JigsawNote}" />
+                    </Grid>
+                </Border>
+            </Grid>
+            <Button x:Name="FramesButton" Text="{x:Static s:AppResources.Frames}" Style="{StaticResource Secondary}" Clicked="OnFrames" AutomationId="frames" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="{x:Static s:AppResources.Settings}" Style="{StaticResource Secondary}" Clicked="OnSettings" AutomationId="settings" />
+                <Button Grid.Column="1" Text="{x:Static s:AppResources.About}" Style="{StaticResource Secondary}" Clicked="OnAbout" AutomationId="about" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</i:AppPage>

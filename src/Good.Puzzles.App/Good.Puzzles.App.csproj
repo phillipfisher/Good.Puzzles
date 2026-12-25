@@ -1,0 +1,103 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Good.Puzzles.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+
+    <ApplicationTitle>Good Puzzles</ApplicationTitle>
+    <!-- A development ID on purpose, except on iOS, where the app is registered; see docs/BUILD.md. -->
+    <ApplicationId>com.example.goodpuzzles.dev</ApplicationId>
+    <ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">com.phillipfisher.goodpuzzles</ApplicationId>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <Version>$(ApplicationDisplayVersion)</Version>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">26.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- UI code: per-call formatting of resources, singletons that live as long as the app, and required platform names. -->
+    <NoWarn>$(NoWarn);CA1863;CA1001;CA1711;CA1822;CA1826;CA1724;CsWinRT1032</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <AndroidPackageFormats>apk;aab</AndroidPackageFormats>
+    <AndroidLinkTool>r8</AndroidLinkTool>
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.86" Color="#070A3C" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#101344" BaseSize="160,160" />
+    <!-- The reviewed starter pictures, copied by eng/sync_content.py from the pinned Good.Puzzles.Content commit. -->
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiAsset Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="notices.md" />
+    <MauiAsset Include="..\..\PRIVACY.md" LogicalName="privacy.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings\AppResources.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Good.Puzzles.App.Resources.Strings</StronglyTypedNamespace>
+      <StronglyTypedClassName>AppResources</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)AppResources.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="DisplayVersion" Value="$(ApplicationDisplayVersion)" />
+    <AssemblyMetadata Include="BuildNumber" Value="$(ApplicationVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Good.Frame" />
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="SkiaSharp.Views.Maui.Controls" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Good.Puzzles.Core\Good.Puzzles.Core.csproj" />
+    <ProjectReference Include="..\Good.Puzzles.Content\Good.Puzzles.Content.csproj" />
+    <ProjectReference Include="..\Good.Puzzles.Play\Good.Puzzles.Play.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <BundleResource Include="Platforms\iOS\Resources\PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+  </ItemGroup>
+
+  <!-- The App Group shares players with Good Family and the other Good Games. The provisioning profile must include it. -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
+    <!-- Release builds would rewrite the PNGs of the frames. -->
+    <OptimizePNGs>false</OptimizePNGs>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and !$(RuntimeIdentifier.StartsWith('ios-'))">
+    <CodesignKey>-</CodesignKey>
+    <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+  </PropertyGroup>
+
+  <!-- Windows: unpackaged and self-contained, because Good Family shares its data only with unpackaged games. -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <UseRidGraph>false</UseRidGraph>
+  </PropertyGroup>
+
+  <!-- The XAML compiler's first pass needs the typed resource accessor, which is normally generated later. -->
+  <Target Name="GoodPuzzlesResourcesBeforeXaml" BeforeTargets="MarkupCompilePass1" DependsOnTargets="ResolveAssemblyReferences;PrepareResourceNames;CoreResGen" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />
+
+</Project>

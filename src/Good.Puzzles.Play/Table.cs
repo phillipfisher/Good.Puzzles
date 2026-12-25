@@ -84,6 +84,9 @@ public abstract class Table : IDisposable
 
     public bool AcceptsInput { get; set; } = true;
 
+    /// <summary>Shows everything as soon as the size is known, for a puzzle that was never looked at.</summary>
+    public bool StartFitted { get; set; }
+
     public Camera Camera { get; private set; } = Camera.Default;
 
     public float Width { get; private set; }
@@ -279,7 +282,11 @@ public abstract class Table : IDisposable
             }
 
             Camera = Limit(Camera);
-            Resized(first);
+            if (first && StartFitted)
+            {
+                Fit();
+                _flight = null;
+            }
         }
 
         var target = Camera;
@@ -323,10 +330,6 @@ public abstract class Table : IDisposable
     }
 
     protected void Invalidate() => Invalidated?.Invoke();
-
-    protected virtual void Resized(bool first)
-    {
-    }
 
     protected abstract bool Draw(SKCanvas canvas, double now);
 

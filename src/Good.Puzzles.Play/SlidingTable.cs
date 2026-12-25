@@ -59,6 +59,9 @@ public sealed class SlidingTable(PuzzleImage? image) : Table
         Invalidate();
     }
 
+    /// <summary>Moves the tile of a cell if it can move, as a tap does.</summary>
+    public void Choose(int cell) => TryMove(cell, null);
+
     public int CellAt(SKPoint point)
     {
         var world = ToWorld(point);

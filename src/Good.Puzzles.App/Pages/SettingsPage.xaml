@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           x:Class="Good.Puzzles.App.Pages.SettingsPage"
+           Title="{x:Static s:AppResources.Settings}">
+    <Grid RowDefinitions="Auto,*">
+        <c:PageHeader Title="{x:Static s:AppResources.Settings}" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="12" MaximumWidthRequest="640">
+                <Label Text="{x:Static s:AppResources.GroupPlay}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.DefaultDifficulty}" VerticalOptions="Center" />
+                            <Picker x:Name="DifficultyPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.DefaultDifficulty}" AutomationId="difficulty" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.OptionNumbers}" VerticalOptions="Center" />
+                            <Picker x:Name="NumbersPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.OptionNumbers}" AutomationId="numbers" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.OptionAssist}" VerticalOptions="Center" />
+                            <Picker x:Name="AssistPicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.OptionAssist}" AutomationId="assist" />
+                        </Grid>
+                        <c:SwitchRow x:Name="RotationRow" Title="{x:Static s:AppResources.OptionRotation}" Note="{x:Static s:AppResources.OptionRotationNote}" Key="rotation" />
+                        <c:SwitchRow x:Name="MovesRow" Title="{x:Static s:AppResources.ShowMoves}" Note="{x:Static s:AppResources.ShowMovesNote}" Key="moves" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{x:Static s:AppResources.GroupFeel}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <c:SwitchRow x:Name="SoundRow" Title="{x:Static s:AppResources.Sound}" Note="{x:Static s:AppResources.SoundNote}" Key="sound" />
+                        <c:SwitchRow x:Name="HapticsRow" Title="{x:Static s:AppResources.Haptics}" Note="{x:Static s:AppResources.HapticsNote}" Key="haptics" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{x:Static s:AppResources.GroupLook}" Style="{StaticResource Heading}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.Appearance}" VerticalOptions="Center" />
+                            <Picker x:Name="AppearancePicker" Grid.Column="1" MinimumWidthRequest="150" MinimumHeightRequest="48" SelectedIndexChanged="OnPicked" SemanticProperties.Description="{x:Static s:AppResources.Appearance}" AutomationId="appearance" />
+                        </Grid>
+                        <c:SwitchRow x:Name="ContrastRow" Title="{x:Static s:AppResources.HighContrast}" Note="{x:Static s:AppResources.HighContrastNote}" Key="contrast" />
+                        <Label Text="{x:Static s:AppResources.MotionNote}" Style="{StaticResource Note}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Button Text="{x:Static s:AppResources.GroupPictures}" Style="{StaticResource Secondary}" Clicked="OnStorage" AutomationId="storage" />
+                <Button x:Name="FramesButton" Text="{x:Static s:AppResources.Frames}" Style="{StaticResource Secondary}" Clicked="OnFrames" AutomationId="frames" />
+                <Button Text="{x:Static s:AppResources.About}" Style="{StaticResource Secondary}" Clicked="OnAbout" AutomationId="about" />
+                <Label Text="{x:Static s:AppResources.GroupProgress}" Style="{StaticResource Heading}" Margin="0,12,0,0" />
+                <Button Text="{x:Static s:AppResources.ClearResults}" Style="{StaticResource Secondary}" Clicked="OnClear" AutomationId="clear-results" />
+                <Button Text="{x:Static s:AppResources.ResetAll}" Style="{StaticResource Secondary}" Clicked="OnReset" AutomationId="reset" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>

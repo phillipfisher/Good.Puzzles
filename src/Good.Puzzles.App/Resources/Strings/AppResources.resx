@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Good Puzzles</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Slide it. Snap it. See the whole picture.</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="Frames" xml:space="preserve"><value>Avatar frames</value></data>
+  <data name="SlidingPuzzles" xml:space="preserve"><value>Sliding Puzzles</value></data>
+  <data name="SlidingNote" xml:space="preserve"><value>Slide the tiles into place</value></data>
+  <data name="JigsawPuzzles" xml:space="preserve"><value>Jigsaw Puzzles</value></data>
+  <data name="JigsawNote" xml:space="preserve"><value>Pieces that snap together</value></data>
+  <data name="PicturePuzzles" xml:space="preserve"><value>Pictures</value></data>
+  <data name="NumberPuzzles" xml:space="preserve"><value>Numbers</value></data>
+  <data name="NumberPuzzle" xml:space="preserve"><value>Number puzzle</value></data>
+  <data name="PuzzleModeSlidingPicture" xml:space="preserve"><value>Sliding picture</value></data>
+  <data name="PuzzleModeSlidingNumber" xml:space="preserve"><value>Sliding numbers</value></data>
+  <data name="PuzzleModeJigsaw" xml:space="preserve"><value>Jigsaw</value></data>
+  <data name="DifficultyBeginner" xml:space="preserve"><value>Beginner</value></data>
+  <data name="DifficultyEasy" xml:space="preserve"><value>Easy</value></data>
+  <data name="DifficultyMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="DifficultyHard" xml:space="preserve"><value>Hard</value></data>
+  <data name="DifficultyExpert" xml:space="preserve"><value>Expert</value></data>
+  <data name="DifficultyMaster" xml:space="preserve"><value>Master</value></data>
+  <data name="AllPictures" xml:space="preserve"><value>All</value></data>
+  <data name="Solved" xml:space="preserve"><value>Solved</value></data>
+  <data name="InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="DownloadSize" xml:space="preserve"><value>Download, {0} MB</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Downloading…</value></data>
+  <data name="DownloadTitle" xml:space="preserve"><value>Download “{0}”?</value></data>
+  <data name="DownloadText" xml:space="preserve"><value>{0} MB from the official Good Puzzles collection. It then stays on this device and works without a connection.</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="NotNow" xml:space="preserve"><value>Not now</value></data>
+  <data name="NoPictures" xml:space="preserve"><value>There are no pictures in this category.</value></data>
+  <data name="UpdatePicture" xml:space="preserve"><value>Get the new version of this picture</value></data>
+  <data name="LibraryErrorOffline" xml:space="preserve"><value>The picture collection could not be reached. Everything on this device still works.</value></data>
+  <data name="LibraryErrorCellularOff" xml:space="preserve"><value>You are on a mobile connection. Downloads over it are switched off under Settings, Pictures and storage.</value></data>
+  <data name="LibraryErrorInvalid" xml:space="preserve"><value>The download was not complete or not the right one, so it was not used. Please try again later.</value></data>
+  <data name="LibraryErrorNewerVersion" xml:space="preserve"><value>These pictures need a newer version of Good Puzzles. Please update the app.</value></data>
+  <data name="LibraryErrorLimitReached" xml:space="preserve"><value>The space for downloaded pictures is full, and all of them are still needed. You can raise the limit under Settings, Pictures and storage.</value></data>
+  <data name="LibraryErrorStorageFailed" xml:space="preserve"><value>The picture could not be stored. This device may be out of space.</value></data>
+  <data name="LibraryErrorMissing" xml:space="preserve"><value>This picture is not on this device any more.</value></data>
+  <data name="PictureProblem" xml:space="preserve"><value>Picture not available</value></data>
+  <data name="Size" xml:space="preserve"><value>{0} × {1}</value></data>
+  <data name="Pieces" xml:space="preserve"><value>{0} pieces</value></data>
+  <data name="ChooseDifficulty" xml:space="preserve"><value>How big?</value></data>
+  <data name="Options" xml:space="preserve"><value>Options</value></data>
+  <data name="OptionRotation" xml:space="preserve"><value>Turned pieces</value></data>
+  <data name="OptionRotationNote" xml:space="preserve"><value>Pieces start turned and can be rotated. This stays the same for the whole puzzle.</value></data>
+  <data name="OptionAssist" xml:space="preserve"><value>Board helps</value></data>
+  <data name="OptionAssistNote" xml:space="preserve"><value>A piece dropped at its place on the board stays there.</value></data>
+  <data name="OptionNumbers" xml:space="preserve"><value>Numbers on tiles</value></data>
+  <data name="OptionNumbersNote" xml:space="preserve"><value>Shows where each tile belongs.</value></data>
+  <data name="Play" xml:space="preserve"><value>Play</value></data>
+  <data name="StartOver" xml:space="preserve"><value>Start over</value></data>
+  <data name="StartOverTitle" xml:space="preserve"><value>Start over?</value></data>
+  <data name="StartOverText" xml:space="preserve"><value>The moves of this unfinished puzzle are gone. Your finished puzzles and frames stay.</value></data>
+  <data name="StartOverNo" xml:space="preserve"><value>Keep playing</value></data>
+  <data name="GuardStartOver" xml:space="preserve"><value>Start “{0}” over</value></data>
+  <data name="BoxTop" xml:space="preserve"><value>Box Top</value></data>
+  <data name="BoxTopBack" xml:space="preserve"><value>Puzzle</value></data>
+  <data name="BoxTopOpen" xml:space="preserve"><value>Showing the box top. Your puzzle is waiting.</value></data>
+  <data name="ShakeItUp" xml:space="preserve"><value>Shake It Up</value></data>
+  <data name="ShakeNothing" xml:space="preserve"><value>Nothing loose to shake.</value></data>
+  <data name="ShakeDone" xml:space="preserve"><value>The loose pieces are spread out again.</value></data>
+  <data name="EdgesOnly" xml:space="preserve"><value>Edges Only</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Show All</value></data>
+  <data name="EdgesOn" xml:space="preserve"><value>Only edge pieces are shown.</value></data>
+  <data name="FitView" xml:space="preserve"><value>Fit View</value></data>
+  <data name="Rotate" xml:space="preserve"><value>Rotate</value></data>
+  <data name="Place" xml:space="preserve"><value>Place</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="MoveLeft" xml:space="preserve"><value>Move left</value></data>
+  <data name="MoveRight" xml:space="preserve"><value>Move right</value></data>
+  <data name="FindPiece" xml:space="preserve"><value>Find a piece</value></data>
+  <data name="PieceName" xml:space="preserve"><value>Piece {0}</value></data>
+  <data name="PieceEdge" xml:space="preserve"><value>Edge</value></data>
+  <data name="PieceInner" xml:space="preserve"><value>Inside</value></data>
+  <data name="PieceAlone" xml:space="preserve"><value>Loose</value></data>
+  <data name="PieceJoined" xml:space="preserve"><value>Joined with {0} more</value></data>
+  <data name="PieceSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="PieceChosen" xml:space="preserve"><value>{0} selected. Tap where it should go.</value></data>
+  <data name="PieceWay" xml:space="preserve"><value>{0} selected. To fit: {1}.</value></data>
+  <data name="PieceClose" xml:space="preserve"><value>{0} selected. It is close enough. Choose Place.</value></data>
+  <data name="WayRight" xml:space="preserve"><value>{0} right</value></data>
+  <data name="WayLeft" xml:space="preserve"><value>{0} left</value></data>
+  <data name="WayDown" xml:space="preserve"><value>{0} down</value></data>
+  <data name="WayUp" xml:space="preserve"><value>{0} up</value></data>
+  <data name="Joined" xml:space="preserve"><value>Snapped together</value></data>
+  <data name="JoinedCount" xml:space="preserve"><value>{0} of {1} pieces joined</value></data>
+  <data name="MovesOne" xml:space="preserve"><value>1 move</value></data>
+  <data name="Moves" xml:space="preserve"><value>{0} moves</value></data>
+  <data name="Tile" xml:space="preserve"><value>Tile {0}, row {1}, column {2}</value></data>
+  <data name="TileUp" xml:space="preserve"><value>can move up</value></data>
+  <data name="TileDown" xml:space="preserve"><value>can move down</value></data>
+  <data name="TileLeft" xml:space="preserve"><value>can move left</value></data>
+  <data name="TileRight" xml:space="preserve"><value>can move right</value></data>
+  <data name="EmptyPlace" xml:space="preserve"><value>Empty place, row {0}, column {1}</value></data>
+  <data name="Goal" xml:space="preserve"><value>Goal: the numbers in order from the top left, with the empty place at the bottom right.</value></data>
+  <data name="DoneTitle" xml:space="preserve"><value>Puzzle complete!</value></data>
+  <data name="PlayAgain" xml:space="preserve"><value>Replay</value></data>
+  <data name="ChangeDifficulty" xml:space="preserve"><value>Change difficulty</value></data>
+  <data name="Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Loading" xml:space="preserve"><value>Opening the puzzle…</value></data>
+  <data name="SaveFailedTitle" xml:space="preserve"><value>Not saved yet</value></data>
+  <data name="SaveFailedText" xml:space="preserve"><value>The last step could not be saved. This device may be out of space. Nothing is lost while this stays open.</value></data>
+  <data name="SaveDamagedTitle" xml:space="preserve"><value>Saved puzzles can't be opened</value></data>
+  <data name="SaveDamagedText" xml:space="preserve"><value>The saved puzzles of this player are damaged. The files were kept unchanged.</value></data>
+  <data name="SaveNewerText" xml:space="preserve"><value>These saved puzzles were made by a newer version of Good Puzzles. Please update the app. The files were kept unchanged.</value></data>
+  <data name="RecoveredTitle" xml:space="preserve"><value>Puzzles recovered</value></data>
+  <data name="RecoveredText" xml:space="preserve"><value>The last save was damaged, so the one before it is used. The very last steps may be missing.</value></data>
+  <data name="ContentDamagedTitle" xml:space="preserve"><value>Pictures can't be opened</value></data>
+  <data name="ContentDamagedText" xml:space="preserve"><value>The pictures inside the app are damaged. Please install Good Puzzles again.</value></data>
+  <data name="FrameUnlocked" xml:space="preserve"><value>New avatar frame!</value></data>
+  <data name="FrameEquip" xml:space="preserve"><value>Use it</value></data>
+  <data name="FrameLater" xml:space="preserve"><value>Later</value></data>
+  <data name="FrameChoose" xml:space="preserve"><value>Choose a frame</value></data>
+  <data name="FrameNone" xml:space="preserve"><value>No frame</value></data>
+  <data name="FrameDone" xml:space="preserve"><value>Done</value></data>
+  <data name="FrameEquipped" xml:space="preserve"><value>In use</value></data>
+  <data name="FrameFirstSliding" xml:space="preserve"><value>Smooth Slider</value></data>
+  <data name="FrameFirstJigsaw" xml:space="preserve"><value>Snap Together</value></data>
+  <data name="FrameBothWays" xml:space="preserve"><value>Both Ways</value></data>
+  <data name="FrameTenPictures" xml:space="preserve"><value>Ten Pictures</value></data>
+  <data name="ProgressOne" xml:space="preserve"><value>1 puzzle solved</value></data>
+  <data name="ProgressMany" xml:space="preserve"><value>{0} puzzles solved</value></data>
+  <data name="GroupPlay" xml:space="preserve"><value>New puzzles</value></data>
+  <data name="DefaultDifficulty" xml:space="preserve"><value>Usual difficulty</value></data>
+  <data name="ChoicePreset" xml:space="preserve"><value>By difficulty</value></data>
+  <data name="ChoiceOn" xml:space="preserve"><value>Always</value></data>
+  <data name="ChoiceOff" xml:space="preserve"><value>Never</value></data>
+  <data name="ShowMoves" xml:space="preserve"><value>Count moves</value></data>
+  <data name="ShowMovesNote" xml:space="preserve"><value>Shows how many moves you made.</value></data>
+  <data name="GroupFeel" xml:space="preserve"><value>Sound and vibration</value></data>
+  <data name="Sound" xml:space="preserve"><value>Sounds</value></data>
+  <data name="SoundNote" xml:space="preserve"><value>Short sounds. Your music keeps playing.</value></data>
+  <data name="Haptics" xml:space="preserve"><value>Vibration</value></data>
+  <data name="HapticsNote" xml:space="preserve"><value>A light tap when something fits.</value></data>
+  <data name="GroupLook" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Theme</value></data>
+  <data name="AppearanceSystem" xml:space="preserve"><value>Like the device</value></data>
+  <data name="AppearanceLight" xml:space="preserve"><value>Light</value></data>
+  <data name="AppearanceDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="HighContrast" xml:space="preserve"><value>High contrast puzzle mat</value></data>
+  <data name="HighContrastNote" xml:space="preserve"><value>Clear black and white around the pieces.</value></data>
+  <data name="MotionNote" xml:space="preserve"><value>Animations follow the reduce motion setting of this device.</value></data>
+  <data name="GroupPictures" xml:space="preserve"><value>Pictures and storage</value></data>
+  <data name="GroupProgress" xml:space="preserve"><value>Progress</value></data>
+  <data name="ClearResults" xml:space="preserve"><value>Clear finished puzzles</value></data>
+  <data name="ClearResultsTitle" xml:space="preserve"><value>Clear finished puzzles?</value></data>
+  <data name="ClearResultsText" xml:space="preserve"><value>All “solved” marks and best results of this player are removed. Unfinished puzzles and avatar frames stay. This can't be undone.</value></data>
+  <data name="ResetAll" xml:space="preserve"><value>Delete all progress</value></data>
+  <data name="ResetAllTitle" xml:space="preserve"><value>Delete all progress?</value></data>
+  <data name="ResetAllText" xml:space="preserve"><value>All puzzles, results and avatar frames of this player are deleted. This can't be undone.</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="KeepProgress" xml:space="preserve"><value>Keep everything</value></data>
+  <data name="StorageUsed" xml:space="preserve"><value>{0} of {1} MB used by {2} downloaded pictures</value></data>
+  <data name="StorageBundled" xml:space="preserve"><value>The {0} pictures that came with the app are always there and do not count.</value></data>
+  <data name="StorageLimit" xml:space="preserve"><value>Space for downloads</value></data>
+  <data name="StorageLimitValue" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Cellular" xml:space="preserve"><value>Download on mobile data</value></data>
+  <data name="CellularNote" xml:space="preserve"><value>Otherwise only on Wi-Fi.</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Check for new pictures now</value></data>
+  <data name="CheckDone" xml:space="preserve"><value>The collection is up to date.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="LastCheck" xml:space="preserve"><value>Last checked: {0}</value></data>
+  <data name="NeverChecked" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="ClearUnused" xml:space="preserve"><value>Remove unused downloads</value></data>
+  <data name="ClearUnusedNote" xml:space="preserve"><value>Removes {0} pictures that no unfinished puzzle needs. Progress stays, and you can download them again.</value></data>
+  <data name="ClearUnusedNone" xml:space="preserve"><value>All downloaded pictures are in use.</value></data>
+  <data name="CheckNote" xml:space="preserve"><value>New pictures are looked up once a day at GitHub. Nothing about you or your players is sent.</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Sliding puzzles and jigsaws for a quiet moment. Free, without ads or purchases.</value></data>
+  <data name="AboutSlogan" xml:space="preserve"><value>Good games. No ads. No strings attached.</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0} ({1})</value></data>
+  <data name="OpenFamily" xml:space="preserve"><value>Open Good Family</value></data>
+  <data name="OpenFamilyNote" xml:space="preserve"><value>Players, PINs and play time are managed in the free Good Family app.</value></data>
+  <data name="FamilyMissing" xml:space="preserve"><value>Good Family is not installed on this device.</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Licenses" xml:space="preserve"><value>Licenses</value></data>
+  <data name="Support" xml:space="preserve"><value>Help and support</value></data>
+  <data name="SupportFailed" xml:space="preserve"><value>The page could not be opened: {0}</value></data>
+  <data name="JigsawMat" xml:space="preserve"><value>Jigsaw</value></data>
+  <data name="JigsawMatHint" xml:space="preserve"><value>Use Find a piece to choose and move pieces without dragging.</value></data>
+  <data name="QuickSettings" xml:space="preserve"><value>Puzzle settings</value></data>
+</root>

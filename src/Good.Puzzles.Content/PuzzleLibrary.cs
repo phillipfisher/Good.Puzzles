@@ -98,6 +98,8 @@ public sealed class PuzzleLibrary : IDisposable
 
     public int DownloadedCount => _installed.Count - _bundled.Count;
 
+    public int BundledCount => _bundled.Count;
+
     private string Packages => Path.Combine(_device.Folder, "packages");
 
     /// <summary>Reads what is on the device. Works without a connection and never fails because of a damaged cache.</summary>

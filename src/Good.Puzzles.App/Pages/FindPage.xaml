@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           xmlns:p="clr-namespace:Good.Puzzles.App.Pages"
+           x:Class="Good.Puzzles.App.Pages.FindPage"
+           Title="{x:Static s:AppResources.FindPiece}">
+    <Grid RowDefinitions="Auto,*">
+        <c:PageHeader Title="{x:Static s:AppResources.FindPiece}" />
+        <CollectionView x:Name="Pieces" Grid.Row="1" Margin="16,0" SelectionMode="None" MaximumWidthRequest="640">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="p:PieceItem">
+                    <Grid Padding="0,4">
+                        <Button Text="{Binding Name}" Style="{StaticResource Secondary}" Clicked="OnPiece" AutomationId="{Binding Id}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</i:AppPage>

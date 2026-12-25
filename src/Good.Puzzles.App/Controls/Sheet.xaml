@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      x:Class="Good.Puzzles.App.Controls.Sheet"
+      SafeAreaEdges="None">
+    <BoxView Color="#B0101824" AutomationProperties.IsInAccessibleTree="False" />
+    <Grid SafeAreaEdges="All" Padding="16">
+        <Border Style="{StaticResource Card}" Padding="20" MaximumWidthRequest="520" HorizontalOptions="Center" VerticalOptions="Center">
+            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
+                <Label x:Name="TitleLabel" Style="{StaticResource Title}" />
+                <ScrollView x:Name="Scroller" Grid.Row="1">
+                    <VerticalStackLayout Spacing="14">
+                        <ContentView x:Name="Body" />
+                        <Label x:Name="MessageLabel" />
+                    </VerticalStackLayout>
+                </ScrollView>
+                <FlexLayout Grid.Row="2" Wrap="Wrap" JustifyContent="End" AlignItems="Stretch">
+                    <Button x:Name="NoButton" Style="{StaticResource Secondary}" Margin="4" FlexLayout.Grow="1" Clicked="OnNo" AutomationId="sheet-no" />
+                    <Button x:Name="YesButton" Style="{StaticResource Primary}" Margin="4" FlexLayout.Grow="1" Clicked="OnYes" AutomationId="sheet-yes" />
+                </FlexLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</Grid>

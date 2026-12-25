@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<i:AppPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:i="clr-namespace:Good.Puzzles.App.Infrastructure"
+           xmlns:c="clr-namespace:Good.Puzzles.App.Controls"
+           xmlns:s="clr-namespace:Good.Puzzles.App.Resources.Strings"
+           x:Class="Good.Puzzles.App.Pages.StoragePage"
+           Title="{x:Static s:AppResources.GroupPictures}">
+    <Grid RowDefinitions="Auto,*">
+        <c:PageHeader Title="{x:Static s:AppResources.GroupPictures}" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16,0,16,28" Spacing="12" MaximumWidthRequest="640">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label x:Name="UsedLabel" AutomationId="used" />
+                        <Label x:Name="BundledLabel" Style="{StaticResource Note}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinimumHeightRequest="52">
+                            <Label Text="{x:Static s:AppResources.StorageLimit}" VerticalOptions="Center" />
+                            <Picker x:Name="LimitPicker" Grid.Column="1" MinimumWidthRequest="130" MinimumHeightRequest="48" SelectedIndexChanged="OnLimit" SemanticProperties.Description="{x:Static s:AppResources.StorageLimit}" AutomationId="limit" />
+                        </Grid>
+                        <c:SwitchRow x:Name="CellularRow" Title="{x:Static s:AppResources.Cellular}" Note="{x:Static s:AppResources.CellularNote}" Key="cellular" />
+                    </VerticalStackLayout>
+                </Border>
+                <Button x:Name="CheckButton" Text="{x:Static s:AppResources.CheckNow}" Style="{StaticResource Secondary}" Clicked="OnCheck" AutomationId="check" />
+                <Label x:Name="CheckLabel" Style="{StaticResource Note}" AutomationId="checked" />
+                <Label Text="{x:Static s:AppResources.CheckNote}" Style="{StaticResource Note}" />
+                <Button x:Name="ClearButton" Text="{x:Static s:AppResources.ClearUnused}" Style="{StaticResource Secondary}" Clicked="OnClear" AutomationId="clear-unused" />
+                <Label x:Name="ClearLabel" Style="{StaticResource Note}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</i:AppPage>
